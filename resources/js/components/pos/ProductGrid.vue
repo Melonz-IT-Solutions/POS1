@@ -59,14 +59,28 @@ async function loadProducts(categoryId: number | null) {
 watch(selectedCategoryId, (id) => loadProducts(id));
 onMounted(() => loadProducts(null));
 
-// ── Add to cart with flash feedback ───────────────────────────────────────
+// ── Cart quantity helper ───────────────────────────────────────────────────
+function cartQty(productId: number): number {
+    return cart.items.find(i => i.product_id === productId)?.quantity ?? 0;
+}
+
+// ── Cart actions with flash feedback ──────────────────────────────────────
 const flashId = ref<number | null>(null);
 
-function addToCart(product: ProductSearchResult) {
+function increment(product: ProductSearchResult) {
     if (product.stock_quantity <= 0) return;
     cart.addItem(product);
     flashId.value = product.id;
     setTimeout(() => { if (flashId.value === product.id) flashId.value = null; }, 400);
+}
+
+function decrement(product: ProductSearchResult) {
+    const qty = cartQty(product.id);
+    if (qty <= 1) {
+        cart.removeItem(product.id);
+    } else {
+        cart.updateQuantity(product.id, qty - 1);
+    }
 }
 
 // ── Search within browse ───────────────────────────────────────────────────
@@ -148,57 +162,92 @@ const filteredProducts = (() => {
 
             <!-- Cards -->
             <div v-else class="grid grid-cols-3 gap-2">
-                <button
+                <div
                     v-for="product in filteredProducts()"
                     :key="product.id"
-                    type="button"
-                    :disabled="product.stock_quantity <= 0"
-                    class="relative rounded-xl border p-2.5 text-left transition-all duration-150 focus:outline-none focus:ring-2 focus:ring-primary"
+                    class="relative rounded-xl border overflow-hidden transition-all duration-150"
                     :class="[
                         product.stock_quantity <= 0
-                            ? 'opacity-40 cursor-not-allowed bg-muted/40'
-                            : flashId === product.id
-                                ? 'bg-primary/15 border-primary scale-95'
-                                : 'hover:border-primary/50 hover:bg-muted/40 active:scale-95',
+                            ? 'opacity-40 bg-muted/40'
+                            : cartQty(product.id) > 0
+                                ? 'border-primary shadow-sm'
+                                : 'hover:border-primary/50',
                     ]"
-                    @click="addToCart(product)"
                 >
-                    <!-- Image -->
-                    <ProductThumb
-                        :image-path="product.image_path"
-                        :alt="product.name"
-                        icon-class="h-8 w-8"
-                        class="mb-2 aspect-square w-full rounded-lg" />
-
-                    <!-- Stock badge -->
-                    <div class="absolute top-1.5 right-1.5 z-10">
-                        <span
-                            v-if="product.stock_quantity <= 0"
-                            class="text-[9px] font-bold uppercase rounded-full px-1.5 py-0.5 bg-destructive/20 text-destructive"
-                        >Out</span>
-                        <span
-                            v-else-if="product.stock_quantity <= product.minimum_stock"
-                            class="text-[9px] font-bold rounded-full px-1.5 py-0.5 bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400"
-                        >{{ product.stock_quantity }}</span>
-                    </div>
-
-                    <!-- Flash check -->
-                    <div
-                        v-if="flashId === product.id"
-                        class="absolute inset-0 flex items-center justify-center rounded-xl bg-primary/10"
+                    <!-- Main tappable area: click to increment -->
+                    <button
+                        type="button"
+                        :disabled="product.stock_quantity <= 0"
+                        class="relative w-full p-2.5 text-left focus:outline-none focus:ring-2 focus:ring-primary transition-all duration-150"
+                        :class="[
+                            product.stock_quantity <= 0
+                                ? 'cursor-not-allowed'
+                                : flashId === product.id
+                                    ? 'bg-primary/15 scale-95'
+                                    : 'hover:bg-muted/40 active:scale-95',
+                        ]"
+                        @click="increment(product)"
                     >
-                        <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
-                        </svg>
-                    </div>
+                        <!-- Image -->
+                        <ProductThumb
+                            :image-path="product.image_path"
+                            :alt="product.name"
+                            icon-class="h-8 w-8"
+                            class="mb-2 aspect-square w-full rounded-lg" />
 
-                    <!-- Product info -->
-                    <div>
-                        <p class="text-xs font-semibold leading-snug line-clamp-2 mb-1">{{ product.name }}</p>
-                        <p class="text-[10px] text-muted-foreground">{{ product.sku }}</p>
-                    </div>
-                    <p class="mt-1.5 text-sm font-bold text-primary tabular-nums">{{ format(product.selling_price) }}</p>
-                </button>
+                        <!-- Stock badge -->
+                        <div class="absolute top-1.5 right-1.5 z-10">
+                            <span
+                                v-if="product.stock_quantity <= 0"
+                                class="text-[9px] font-bold uppercase rounded-full px-1.5 py-0.5 bg-destructive/20 text-destructive"
+                            >Out</span>
+                            <span
+                                v-else-if="product.stock_quantity <= product.minimum_stock"
+                                class="text-[9px] font-bold rounded-full px-1.5 py-0.5 bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-400"
+                            >{{ product.stock_quantity }}</span>
+                        </div>
+
+                        <!-- Cart qty badge (top-left) -->
+                        <div
+                            v-if="cartQty(product.id) > 0"
+                            class="absolute top-1.5 left-1.5 z-10 bg-primary text-primary-foreground text-[9px] font-bold rounded-full h-4 w-4 flex items-center justify-center"
+                        >{{ cartQty(product.id) }}</div>
+
+                        <!-- Flash check -->
+                        <div
+                            v-if="flashId === product.id"
+                            class="absolute inset-0 flex items-center justify-center rounded-xl bg-primary/10"
+                        >
+                            <svg class="h-6 w-6 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7" />
+                            </svg>
+                        </div>
+
+                        <!-- Product info -->
+                        <div>
+                            <p class="text-xs font-semibold leading-snug line-clamp-2 mb-1">{{ product.name }}</p>
+                            <p class="text-[10px] text-muted-foreground">{{ product.sku }}</p>
+                        </div>
+
+                        <!-- Price row with inline qty controls -->
+                        <div class="mt-1.5 flex items-center gap-1">
+                            <p class="flex-1 text-sm font-bold text-primary tabular-nums">{{ format(product.selling_price) }}</p>
+                            <template v-if="cartQty(product.id) > 0">
+                                <button
+                                    type="button"
+                                    class="h-6 w-6 rounded flex items-center justify-center text-sm font-bold text-destructive hover:bg-destructive/10 transition-colors"
+                                    @click.stop="decrement(product)"
+                                >−</button>
+                                <span class="text-xs font-bold tabular-nums min-w-3.5 text-center">{{ cartQty(product.id) }}</span>
+                                <button
+                                    type="button"
+                                    class="h-6 w-6 rounded flex items-center justify-center text-sm font-bold text-primary hover:bg-primary/10 transition-colors"
+                                    @click.stop="increment(product)"
+                                >+</button>
+                            </template>
+                        </div>
+                    </button>
+                </div>
             </div>
         </div>
     </div>
