@@ -29,7 +29,7 @@ beforeEach(function () {
 
 function makeSaleService(): SaleService
 {
-    return new SaleService(new TaxService(), new DiscountService(), new InventoryService());
+    return app(SaleService::class);
 }
 
 function makeProduct(array $attrs = []): Product

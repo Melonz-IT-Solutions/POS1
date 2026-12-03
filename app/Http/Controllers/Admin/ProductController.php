@@ -11,6 +11,8 @@ use App\Models\PriceHistory;
 use App\Models\Product;
 use App\Models\ProductBundleItem;
 use App\Models\Setting;
+use App\Services\EntitlementService;
+use App\Services\TenantContext;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -37,7 +39,7 @@ class ProductController extends Controller
             match ($request->input('status')) {
                 'active'   => $query->where('is_active', true)->whereNull('deleted_at'),
                 'inactive' => $query->where('is_active', false)->whereNull('deleted_at'),
-                'low_stock'=> $query->whereNull('deleted_at')->whereRaw('stock_quantity <= minimum_stock AND minimum_stock > 0'),
+                'low_stock' => $query->whereNull('deleted_at')->whereRaw('stock_quantity <= minimum_stock AND minimum_stock > 0'),
                 'deleted'  => $query->whereNotNull('deleted_at'),
                 default    => null,
             };
@@ -65,6 +67,14 @@ class ProductController extends Controller
 
     public function store(StoreProductRequest $request): RedirectResponse
     {
+        $tenant = app(TenantContext::class)->current();
+
+        if ($tenant && ! app(EntitlementService::class)->withinLimit($tenant, 'products')) {
+            $limit = app(EntitlementService::class)->limitFor($tenant, 'products');
+            return redirect()->back()
+                ->with('error', "You have reached the {$limit}-product limit on your current plan. Please upgrade to add more products.");
+        }
+
         $data = $request->validated();
 
         if ($request->hasFile('image')) {
@@ -285,9 +295,37 @@ class ProductController extends Controller
 
         return Inertia::render('products/Labels', [
             'products'         => $products,
-            'business_name'    => Setting::get('business_name',  'My Store'),
+            'business_name'    => Setting::get('business_name', 'My Store'),
             'business_address' => Setting::get('business_address', ''),
         ]);
+    }
+
+    public function uploadImage(Request $request, Product $product): RedirectResponse
+    {
+        $this->authorize('update', $product);
+
+        $request->validate(['image' => ['required', 'image', 'mimes:png,jpg,jpeg,webp', 'max:2048']]);
+
+        if ($product->image_path) {
+            Storage::disk('public')->delete($product->image_path);
+        }
+
+        $path = $request->file('image')->store('products', 'public');
+        $product->update(['image_path' => $path]);
+
+        return back()->with('success', 'Product image updated.');
+    }
+
+    public function destroyImage(Product $product): RedirectResponse
+    {
+        $this->authorize('update', $product);
+
+        if ($product->image_path) {
+            Storage::disk('public')->delete($product->image_path);
+            $product->update(['image_path' => null]);
+        }
+
+        return back()->with('success', 'Product image removed.');
     }
 
     private function syncBundleItems(Product $product, array $bundleItems): void

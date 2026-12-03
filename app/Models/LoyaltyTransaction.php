@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class LoyaltyTransaction extends Model
 {
+    use BelongsToTenant;
+
     protected $fillable = [
-        'customer_id', 'sale_id', 'type', 'points', 'running_balance', 'description',
+        'tenant_id', 'customer_id', 'sale_id', 'type', 'points', 'running_balance', 'description',
     ];
 
     protected function casts(): array

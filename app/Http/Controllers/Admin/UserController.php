@@ -7,6 +7,8 @@ use App\Http\Requests\Admin\StoreUserRequest;
 use App\Http\Requests\Admin\UpdateUserRequest;
 use App\Models\AuditLog;
 use App\Models\User;
+use App\Services\EntitlementService;
+use App\Services\TenantContext;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -63,6 +65,14 @@ class UserController extends Controller
 
     public function store(StoreUserRequest $request): RedirectResponse
     {
+        $tenant = app(TenantContext::class)->current();
+
+        if ($tenant && ! app(EntitlementService::class)->withinLimit($tenant, 'users')) {
+            $limit = app(EntitlementService::class)->limitFor($tenant, 'users');
+            return redirect()->back()
+                ->with('error', "You have reached the {$limit}-user limit on your current plan. Please upgrade to add more users.");
+        }
+
         $user = User::create([
             'name'               => $request->input('name'),
             'email'              => $request->input('email'),

@@ -85,7 +85,7 @@ index.form = indexForm
 * @see app/Http/Controllers/Admin/ShiftController.php:79
 * @route '/admin/shifts/{shift}/report'
 */
-export const report = (args: { shift: string | number | { id: string | number } } | [shift: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const report = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: report.url(args, options),
     method: 'get',
 })
@@ -100,7 +100,7 @@ report.definition = {
 * @see app/Http/Controllers/Admin/ShiftController.php:79
 * @route '/admin/shifts/{shift}/report'
 */
-report.url = (args: { shift: string | number | { id: string | number } } | [shift: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+report.url = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { shift: args }
     }
@@ -133,7 +133,7 @@ report.url = (args: { shift: string | number | { id: string | number } } | [shif
 * @see app/Http/Controllers/Admin/ShiftController.php:79
 * @route '/admin/shifts/{shift}/report'
 */
-report.get = (args: { shift: string | number | { id: string | number } } | [shift: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+report.get = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: report.url(args, options),
     method: 'get',
 })
@@ -143,7 +143,7 @@ report.get = (args: { shift: string | number | { id: string | number } } | [shif
 * @see app/Http/Controllers/Admin/ShiftController.php:79
 * @route '/admin/shifts/{shift}/report'
 */
-report.head = (args: { shift: string | number | { id: string | number } } | [shift: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+report.head = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: report.url(args, options),
     method: 'head',
 })
@@ -153,7 +153,7 @@ report.head = (args: { shift: string | number | { id: string | number } } | [shi
 * @see app/Http/Controllers/Admin/ShiftController.php:79
 * @route '/admin/shifts/{shift}/report'
 */
-const reportForm = (args: { shift: string | number | { id: string | number } } | [shift: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const reportForm = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: report.url(args, options),
     method: 'get',
 })
@@ -163,7 +163,7 @@ const reportForm = (args: { shift: string | number | { id: string | number } } |
 * @see app/Http/Controllers/Admin/ShiftController.php:79
 * @route '/admin/shifts/{shift}/report'
 */
-reportForm.get = (args: { shift: string | number | { id: string | number } } | [shift: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+reportForm.get = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: report.url(args, options),
     method: 'get',
 })
@@ -173,7 +173,7 @@ reportForm.get = (args: { shift: string | number | { id: string | number } } | [
 * @see app/Http/Controllers/Admin/ShiftController.php:79
 * @route '/admin/shifts/{shift}/report'
 */
-reportForm.head = (args: { shift: string | number | { id: string | number } } | [shift: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+reportForm.head = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: report.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
@@ -190,7 +190,7 @@ report.form = reportForm
 * @see app/Http/Controllers/Admin/ShiftController.php:50
 * @route '/admin/shifts/{shift}'
 */
-export const show = (args: { shift: string | number | { id: string | number } } | [shift: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const show = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -205,7 +205,7 @@ show.definition = {
 * @see app/Http/Controllers/Admin/ShiftController.php:50
 * @route '/admin/shifts/{shift}'
 */
-show.url = (args: { shift: string | number | { id: string | number } } | [shift: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+show.url = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { shift: args }
     }
@@ -238,7 +238,7 @@ show.url = (args: { shift: string | number | { id: string | number } } | [shift:
 * @see app/Http/Controllers/Admin/ShiftController.php:50
 * @route '/admin/shifts/{shift}'
 */
-show.get = (args: { shift: string | number | { id: string | number } } | [shift: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+show.get = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -248,7 +248,7 @@ show.get = (args: { shift: string | number | { id: string | number } } | [shift:
 * @see app/Http/Controllers/Admin/ShiftController.php:50
 * @route '/admin/shifts/{shift}'
 */
-show.head = (args: { shift: string | number | { id: string | number } } | [shift: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+show.head = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
     method: 'head',
 })
@@ -258,7 +258,7 @@ show.head = (args: { shift: string | number | { id: string | number } } | [shift
 * @see app/Http/Controllers/Admin/ShiftController.php:50
 * @route '/admin/shifts/{shift}'
 */
-const showForm = (args: { shift: string | number | { id: string | number } } | [shift: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const showForm = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
 })
@@ -268,7 +268,7 @@ const showForm = (args: { shift: string | number | { id: string | number } } | [
 * @see app/Http/Controllers/Admin/ShiftController.php:50
 * @route '/admin/shifts/{shift}'
 */
-showForm.get = (args: { shift: string | number | { id: string | number } } | [shift: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+showForm.get = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
 })
@@ -278,7 +278,7 @@ showForm.get = (args: { shift: string | number | { id: string | number } } | [sh
 * @see app/Http/Controllers/Admin/ShiftController.php:50
 * @route '/admin/shifts/{shift}'
 */
-showForm.head = (args: { shift: string | number | { id: string | number } } | [shift: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+showForm.head = (args: { shift: number | { id: number } } | [shift: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',

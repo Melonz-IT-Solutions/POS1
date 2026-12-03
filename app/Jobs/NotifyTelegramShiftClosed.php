@@ -2,7 +2,9 @@
 
 namespace App\Jobs;
 
+use App\Models\Setting;
 use App\Models\Shift;
+use App\Services\TenantContext;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Queue\Queueable;
 use Illuminate\Support\Facades\Http;
@@ -14,12 +16,21 @@ class NotifyTelegramShiftClosed implements ShouldQueue
 
     public int $tries = 3;
 
-    public function __construct(public readonly Shift $shift) {}
+    public function __construct(
+        public readonly Shift $shift,
+        public readonly int $tenantId,
+    ) {}
 
-    public function handle(): void
+    public function handle(TenantContext $tenantContext): void
     {
-        $token  = config('services.telegram.bot_token');
-        $chatId = config('services.telegram.chat_id');
+        $tenantContext->setById($this->tenantId);
+
+        if (! Setting::get('telegram_notify_shifts', false)) {
+            return;
+        }
+
+        $token  = Setting::get('telegram_bot_token');
+        $chatId = Setting::get('telegram_chat_id');
 
         if (! $token || ! $chatId) {
             return;

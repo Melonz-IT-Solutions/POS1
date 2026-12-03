@@ -69,6 +69,10 @@ const showDemoModal = ref(false);
 const showTrialModal = ref(false);
 const page = usePage();
 
+const goToHome = () => {
+    window.location.href = page.props.app_url;
+};
+
 const trialForm = useForm({
     name: '',
     store_type: '',
@@ -366,12 +370,12 @@ const plans: Plan[] = [
         price: '0',
         tagline: 'For new stores getting started with their first POS.',
         cta: 'Start for free',
-        limits: ['Up to 20 products', '1 user account'],
+        limits: ['Up to 5 products', '1 user account'],
         features: [
             'POS Terminal with barcode scanning',
             'VAT-inclusive pricing & SC/PWD discounts',
-            'BIR-ready receipts',
-            'Cash, card, GCash & Maya payments',
+            'Default Receipts',
+            'Cash Payments',
             'Dashboard & daily sales report',
         ],
         excluded: ['Inventory alerts & purchase orders', 'Customer loyalty points', 'Advanced reports'],
@@ -428,9 +432,9 @@ const plans: Plan[] = [
         <!-- Nav -->
         <header class="sticky top-0 z-30 border-b bg-background/80 backdrop-blur">
             <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between px-6">
-                <a href="#" class="flex items-center gap-2">
-                    <img src="/images/POS1-app-icon.png" alt="POS1" class="h-8 w-8 rounded-md" />
-                    <span class="text-lg font-bold tracking-tight">POS<span class="text-primary">1</span></span>
+                <a :href="page.props.app_url" class="flex items-center gap-2">
+                    <img src="/images/pos_cover.png" alt="POS1" class="h-18" />
+                    <!-- <span class="text-lg font-bold tracking-tight">POS<span class="text-primary">1</span></span> -->
                 </a>
                 <div class="text-muted-foreground hidden items-center gap-8 text-sm md:flex">
                     <a href="#preview" class="hover:text-foreground">Preview</a>

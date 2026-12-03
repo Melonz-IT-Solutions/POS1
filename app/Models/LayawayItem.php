@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class LayawayItem extends Model
 {
+    use BelongsToTenant;
+
     protected $fillable = [
-        'layaway_id', 'product_id', 'product_name', 'product_sku',
+        'tenant_id', 'layaway_id', 'product_id', 'product_name', 'product_sku',
         'quantity', 'unit_price', 'total',
     ];
 

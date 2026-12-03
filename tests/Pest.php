@@ -16,7 +16,20 @@ use Tests\TestCase;
 
 pest()->extend(TestCase::class)
     ->use(RefreshDatabase::class)
+    ->beforeEach(function () {
+        $this->seed(\Database\Seeders\RolesAndPermissionsSeeder::class);
+    })
     ->in('Feature');
+
+pest()->extend(TestCase::class)
+    ->use(RefreshDatabase::class)
+    ->beforeEach(function () {
+        // Unit tests pre-date multi-tenancy; set up a default tenant so
+        // BelongsToTenant models (Setting, Category, Product, etc.) get tenant_id.
+        $tenant = \App\Models\Tenant::create(['name' => 'Unit Test Store', 'slug' => 'unit-test', 'status' => 'active']);
+        app(\App\Services\TenantContext::class)->set($tenant);
+    })
+    ->in('Unit');
 
 /*
 |--------------------------------------------------------------------------

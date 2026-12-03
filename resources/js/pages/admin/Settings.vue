@@ -2,7 +2,7 @@
 import { ref, reactive } from 'vue';
 import { useForm } from '@inertiajs/vue3';
 import {
-    Building2, CheckCircle2, DollarSign, Gift, ReceiptText, Settings2,
+    Bell, Building2, CheckCircle2, DollarSign, Gift, ReceiptText, Settings2,
 } from '@lucide/vue';
 import AppLayout from '@/layouts/AppLayout.vue';
 import { Button } from '@/components/ui/button';
@@ -24,6 +24,7 @@ interface GroupedSettings {
     receipt: SettingRow[];
     loyalty: SettingRow[];
     system: SettingRow[];
+    notifications: SettingRow[];
 }
 
 const props = defineProps<{ settings: GroupedSettings }>();
@@ -38,12 +39,13 @@ const values = reactive<Record<string, string>>(
 const activeTab = ref<keyof GroupedSettings>('business');
 
 const tabs: { key: keyof GroupedSettings; label: string; icon: any }[] = [
-    { key: 'business', label: 'Business',   icon: Building2 },
-    { key: 'tax',      label: 'Tax & VAT',  icon: DollarSign },
-    { key: 'currency', label: 'Currency',   icon: DollarSign },
-    { key: 'receipt',  label: 'Receipt',    icon: ReceiptText },
-    { key: 'loyalty',  label: 'Loyalty',    icon: Gift },
-    { key: 'system',   label: 'System',     icon: Settings2 },
+    { key: 'business',      label: 'Business',       icon: Building2 },
+    { key: 'tax',           label: 'Tax & VAT',      icon: DollarSign },
+    { key: 'currency',      label: 'Currency',       icon: DollarSign },
+    { key: 'receipt',       label: 'Receipt',        icon: ReceiptText },
+    { key: 'loyalty',       label: 'Loyalty',        icon: Gift },
+    { key: 'system',        label: 'System',         icon: Settings2 },
+    { key: 'notifications', label: 'Notifications',  icon: Bell },
 ];
 
 const isSaving = ref(false);
@@ -62,11 +64,14 @@ function save() {
 }
 
 function fieldType(key: string): string {
-    if (['vat_inclusive', 'loyalty_enabled', 'vat_registered', 'show_vat_breakdown'].includes(key)) {
+    if (['vat_inclusive', 'loyalty_enabled', 'vat_registered', 'show_vat_breakdown', 'telegram_notify_sales', 'telegram_notify_shifts', 'report_email_enabled'].includes(key)) {
         return 'checkbox';
     }
     if (['vat_rate', 'loyalty_earn_rate', 'loyalty_redeem_rate', 'session_timeout', 'max_cashier_discount_pct'].includes(key)) {
         return 'number';
+    }
+    if (key === 'telegram_bot_token') {
+        return 'password';
     }
     return 'text';
 }

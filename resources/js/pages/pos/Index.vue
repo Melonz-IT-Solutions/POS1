@@ -13,6 +13,7 @@ import PaymentModal from '@/components/pos/PaymentModal.vue';
 import DiscountModal from '@/components/pos/DiscountModal.vue';
 import HoldTransactionPanel from '@/components/pos/HoldTransactionPanel.vue';
 import SupervisorAuthModal from '@/components/pos/SupervisorAuthModal.vue';
+import PinLockOverlay from '@/components/PinLockOverlay.vue';
 import CloseShiftModal from '@/components/pos/CloseShiftModal.vue';
 import SeniorPwdModal from '@/components/pos/SeniorPwdModal.vue';
 
@@ -378,5 +379,6 @@ const panelMode = ref<'search' | 'browse'>('search');
         <SupervisorAuthModal v-if="pos.activeModal === 'supervisor'" />
         <CloseShiftModal v-if="pos.activeModal === 'close-shift'" />
         <SeniorPwdModal v-if="pos.activeModal === 'senior-pwd'" />
+        <PinLockOverlay />
     </div>
 </template>

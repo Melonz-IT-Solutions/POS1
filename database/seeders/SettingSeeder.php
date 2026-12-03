@@ -27,6 +27,7 @@ class SettingSeeder extends Seeder
             ['key' => 'currency_symbol',  'group' => 'currency', 'label' => 'Currency Symbol',      'value' => '₱'],
 
             // Receipt
+            ['key' => 'receipt_logo_path', 'group' => 'receipt', 'label' => 'Receipt Logo Path',     'value' => ''],
             ['key' => 'receipt_prefix',    'group' => 'receipt', 'label' => 'Receipt Number Prefix', 'value' => 'OR'],
             ['key' => 'receipt_header',    'group' => 'receipt', 'label' => 'Receipt Header',        'value' => 'Thank you for shopping!'],
             ['key' => 'receipt_footer',    'group' => 'receipt', 'label' => 'Receipt Footer',        'value' => 'Please come again.'],
@@ -39,8 +40,29 @@ class SettingSeeder extends Seeder
             ['key' => 'loyalty_redeem_rate','group' => 'loyalty','label' => 'Centavos per Point Redeemed', 'value' => '100'],
 
             // System
-            ['key' => 'session_timeout',       'group' => 'system', 'label' => 'Session Timeout (min)',     'value' => '30'],
-            ['key' => 'max_cashier_discount_pct','group' => 'system','label' => 'Max Cashier Discount (bps)','value' => '500'],
+            ['key' => 'session_timeout',          'group' => 'system', 'label' => 'Session Timeout (min)',         'value' => '30'],
+            ['key' => 'max_cashier_discount_pct', 'group' => 'system', 'label' => 'Max Cashier Discount (bps)',    'value' => '500'],
+            ['key' => 'void_requires_manager_pin','group' => 'system', 'label' => 'Void Requires Manager PIN',     'value' => 'false'],
+            ['key' => 'cashier_pin_lock_enabled', 'group' => 'system', 'label' => 'POS Auto-Lock with PIN',        'value' => 'false'],
+            ['key' => 'cashier_pin_lock_timeout', 'group' => 'system', 'label' => 'POS Lock Timeout (minutes)',    'value' => '5'],
+
+            // Notifications
+            ['key' => 'telegram_bot_token',    'group' => 'notifications', 'label' => 'Telegram Bot Token',          'value' => ''],
+            ['key' => 'telegram_chat_id',      'group' => 'notifications', 'label' => 'Telegram Chat ID',            'value' => ''],
+            ['key' => 'telegram_notify_sales', 'group' => 'notifications', 'label' => 'Notify on New Sale',          'value' => 'false'],
+            ['key' => 'telegram_notify_shifts','group' => 'notifications', 'label' => 'Notify on Shift Open/Close',  'value' => 'false'],
+
+            // Report emails
+            ['key' => 'report_email_enabled', 'group' => 'notifications', 'label' => 'Daily Sales Report Email',   'value' => 'false'],
+            ['key' => 'report_email_address', 'group' => 'notifications', 'label' => 'Report Recipient Email',     'value' => ''],
+
+            // Low stock alerts
+            ['key' => 'low_stock_alerts_enabled', 'group' => 'notifications', 'label' => 'Low Stock Alert Email',     'value' => 'false'],
+            ['key' => 'low_stock_alert_email',    'group' => 'notifications', 'label' => 'Low Stock Alert Recipient',  'value' => ''],
+
+            // Shift close Z-report email
+            ['key' => 'shift_report_email_enabled', 'group' => 'notifications', 'label' => 'Shift Close Z-Report Email',    'value' => 'false'],
+            ['key' => 'shift_report_email_address', 'group' => 'notifications', 'label' => 'Shift Report Recipient Email',   'value' => ''],
         ];
 
         foreach ($defaults as $setting) {

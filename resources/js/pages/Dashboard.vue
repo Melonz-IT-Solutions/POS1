@@ -4,6 +4,7 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import RevenueChart from '@/components/RevenueChart.vue';
+import OnboardingChecklist from '@/components/OnboardingChecklist.vue';
 import * as InventoryController from '@/actions/App/Http/Controllers/Admin/InventoryController';
 import * as ProductController from '@/actions/App/Http/Controllers/Admin/ProductController';
 import * as PurchaseOrderController from '@/actions/App/Http/Controllers/Admin/PurchaseOrderController';
@@ -65,6 +66,20 @@ interface PendingPO {
     supplier?: { id: number; company_name: string };
 }
 
+interface OnboardingStep {
+    key: string
+    done: boolean
+    href: string | null
+}
+
+interface OnboardingProgress {
+    steps: OnboardingStep[]
+    completed: number
+    total: number
+    percent: number
+    all_done: boolean
+}
+
 const props = defineProps<{
     today: TodayStats;
     yesterday: DayStat;
@@ -74,6 +89,7 @@ const props = defineProps<{
     recentSales: RecentSale[];
     topProducts: TopProduct[];
     pendingPOs: PendingPO[];
+    onboarding: OnboardingProgress | null;
 }>();
 
 function peso(c: number): string {
@@ -105,6 +121,9 @@ const poStatusConfig: Partial<Record<PurchaseOrderStatus, { label: string; class
 <template>
     <AppLayout :breadcrumbs="[{ title: 'Dashboard', href: dashboard() }]">
         <div class="p-6 space-y-6">
+
+            <!-- ── Onboarding checklist (admins/managers, until dismissed) ── -->
+            <OnboardingChecklist v-if="onboarding && !onboarding.all_done" :progress="onboarding" />
 
             <!-- ── KPI row ──────────────────────────────────────────────── -->
             <div class="grid grid-cols-2 gap-4 lg:grid-cols-4">

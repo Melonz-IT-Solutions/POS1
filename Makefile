@@ -1,7 +1,7 @@
 .PHONY: help build up down restart logs shell mysql redis artisan migrate seed fresh test lint
 
 help:
-	@echo "POS System - Docker Commands"
+	@echo "POS1 System - Docker Commands"
 	@echo ""
 	@echo "  make build      Build Docker images"
 	@echo "  make up         Start all containers"
@@ -63,6 +63,21 @@ test:
 
 lint:
 	docker compose exec app ./vendor/bin/pint
+
+clear-cache:
+	docker compose exec app php artisan cache:clear
+
+clear-config:
+	docker compose exec app php artisan config:clear
+
+clear-route:
+	docker compose exec app php artisan route:clear
+
+clear-optimize:
+	docker compose exec app php artisan optimize:clear
+
+dump-autoload:
+	docker compose exec app composer dump-autoload
 
 setup:
 	cp -n .env.example .env || true

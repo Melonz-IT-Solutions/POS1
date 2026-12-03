@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PurchaseReceiptItem extends Model
 {
+    use BelongsToTenant;
+
     protected $fillable = [
-        'purchase_receipt_id', 'purchase_order_item_id',
+        'tenant_id', 'purchase_receipt_id', 'purchase_order_item_id',
         'product_id', 'quantity_received', 'unit_cost',
     ];
 

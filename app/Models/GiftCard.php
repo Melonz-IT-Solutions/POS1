@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -9,8 +10,10 @@ use Illuminate\Support\Str;
 
 class GiftCard extends Model
 {
+    use BelongsToTenant;
+
     protected $fillable = [
-        'code', 'initial_value', 'current_balance', 'issued_to',
+        'tenant_id', 'code', 'initial_value', 'current_balance', 'issued_to',
         'customer_id', 'status', 'expires_at', 'issued_by', 'notes',
     ];
 

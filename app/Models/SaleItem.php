@@ -3,13 +3,16 @@
 namespace App\Models;
 
 use App\Enums\VatType;
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class SaleItem extends Model
 {
+    use BelongsToTenant;
+
     protected $fillable = [
-        'sale_id', 'product_id', 'product_name', 'product_sku',
+        'tenant_id', 'sale_id', 'product_id', 'product_name', 'product_sku',
         'product_barcode', 'vat_type', 'unit_price', 'cost_price',
         'quantity', 'discount_type', 'discount_value', 'discount_amount',
         'line_total', 'vat_amount',

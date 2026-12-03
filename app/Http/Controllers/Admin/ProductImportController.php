@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\AuditLog;
 use App\Models\Category;
 use App\Models\Product;
+use App\Services\EntitlementService;
+use App\Services\TenantContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -56,6 +58,10 @@ class ProductImportController extends Controller
         )->all();
 
         $validVatTypes = ['vatable', 'vat_exempt', 'zero_rated'];
+
+        $tenant       = app(TenantContext::class)->current();
+        $entitlements = app(EntitlementService::class);
+        $productLimit = $tenant ? $entitlements->limitFor($tenant, 'products') : null;
 
         $created = 0;
         $updated = 0;
@@ -140,6 +146,22 @@ class ProductImportController extends Controller
                     $existing->update($productData);
                     $updated++;
                 } elseif (! $existing) {
+                    // Enforce product limit before creating.
+                    if ($productLimit !== null) {
+                        $currentCount = Product::allTenants()
+                            ->where('tenant_id', $tenant->id)
+                            ->withTrashed(false)
+                            ->count();
+                        if (($currentCount + $created) >= $productLimit) {
+                            $errors[] = [
+                                'row'      => $rowNum,
+                                'sku'      => $sku,
+                                'messages' => ["Product limit of {$productLimit} reached. Remaining rows were skipped."],
+                            ];
+                            $skipped += $this->countRemainingRows($handle);
+                            break;
+                        }
+                    }
                     Product::create($productData);
                     $created++;
                 } else {
@@ -173,6 +195,17 @@ class ProductImportController extends Controller
             'skipped' => $skipped,
             'errors'  => $errors,
         ]);
+    }
+
+    private function countRemainingRows(mixed $handle): int
+    {
+        $count = 0;
+        while (($row = fgetcsv($handle)) !== false) {
+            if (! empty(array_filter($row))) {
+                $count++;
+            }
+        }
+        return $count;
     }
 
     // Convert "99.75" or "9975" peso string → centavos int; null on failure

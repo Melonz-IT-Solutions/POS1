@@ -29,7 +29,14 @@ class SalePolicy
 
     public function void(User $user, ?Sale $sale = null): bool
     {
-        return $user->hasPermissionTo('void sales');
+        // Managers / Administrators have the explicit permission
+        if ($user->hasPermissionTo('void sales')) {
+            return true;
+        }
+
+        // Cashiers can always reach the void endpoint; the controller enforces
+        // manager-PIN approval when void_requires_manager_pin is enabled.
+        return $user->hasRole('Cashier');
     }
 
     public function refund(User $user, ?Sale $sale = null): bool

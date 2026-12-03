@@ -2,15 +2,18 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class AuditLog extends Model
 {
+    use BelongsToTenant;
+
     public $timestamps = false;
 
     protected $fillable = [
-        'user_id', 'action', 'auditable_type', 'auditable_id',
+        'tenant_id', 'user_id', 'real_user_id', 'action', 'auditable_type', 'auditable_id',
         'old_values', 'new_values', 'ip_address', 'user_agent', 'created_at',
     ];
 
@@ -29,8 +32,13 @@ class AuditLog extends Model
         array $oldValues = [],
         array $newValues = [],
     ): void {
+        // When an action occurs during an impersonation session, tag the entry
+        // with the real actor (the super-admin) so audit reports are accurate.
+        $realUserId = session('impersonating.original_id');
+
         static::create([
             'user_id'        => auth()->id(),
+            'real_user_id'   => $realUserId ?: null,
             'action'         => $action,
             'auditable_type' => $model ? $model::class : null,
             'auditable_id'   => $model?->getKey(),

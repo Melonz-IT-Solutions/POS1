@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class GiftCardTransaction extends Model
 {
+    use BelongsToTenant;
+
     protected $fillable = [
-        'gift_card_id', 'type', 'amount', 'balance_before', 'balance_after',
+        'tenant_id', 'gift_card_id', 'type', 'amount', 'balance_before', 'balance_after',
         'sale_id', 'processed_by', 'notes',
     ];
 

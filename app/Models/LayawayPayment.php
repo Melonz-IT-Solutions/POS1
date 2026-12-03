@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class LayawayPayment extends Model
 {
+    use BelongsToTenant;
+
     protected $fillable = [
-        'layaway_id', 'amount', 'payment_method', 'reference', 'received_by', 'notes',
+        'tenant_id', 'layaway_id', 'amount', 'payment_method', 'reference', 'received_by', 'notes',
     ];
 
     protected function casts(): array

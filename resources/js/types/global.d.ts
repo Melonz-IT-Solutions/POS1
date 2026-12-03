@@ -14,13 +14,28 @@ declare module 'vite/client' {
     }
 }
 
+export interface TenantSharedProps {
+    id: number;
+    name: string;
+    slug: string;
+    status: string;
+    plan: string | null;
+    on_trial: boolean;
+    trial_days_left: number;
+    subscription_status: string | null;
+}
+
 declare module '@inertiajs/core' {
     export interface InertiaConfig {
         sharedPageProps: {
             name: string;
-            auth: Auth;
+            app_env: string;
+            app_url: string;
+            auth: Auth & { is_super_admin: boolean };
             sidebarOpen: boolean;
             alerts: { low_stock: number; draft_pos: number };
+            tenant: TenantSharedProps | null;
+            features: string[];
             [key: string]: unknown;
         };
         flashDataType: {

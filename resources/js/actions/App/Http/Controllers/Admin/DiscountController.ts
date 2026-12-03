@@ -222,7 +222,7 @@ store.form = storeForm
 * @see app/Http/Controllers/Admin/DiscountController.php:71
 * @route '/admin/discounts/{discount}'
 */
-export const show = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const show = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -237,7 +237,7 @@ show.definition = {
 * @see app/Http/Controllers/Admin/DiscountController.php:71
 * @route '/admin/discounts/{discount}'
 */
-show.url = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+show.url = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { discount: args }
     }
@@ -270,7 +270,7 @@ show.url = (args: { discount: string | number | { id: string | number } } | [dis
 * @see app/Http/Controllers/Admin/DiscountController.php:71
 * @route '/admin/discounts/{discount}'
 */
-show.get = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+show.get = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -280,7 +280,7 @@ show.get = (args: { discount: string | number | { id: string | number } } | [dis
 * @see app/Http/Controllers/Admin/DiscountController.php:71
 * @route '/admin/discounts/{discount}'
 */
-show.head = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+show.head = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
     method: 'head',
 })
@@ -290,7 +290,7 @@ show.head = (args: { discount: string | number | { id: string | number } } | [di
 * @see app/Http/Controllers/Admin/DiscountController.php:71
 * @route '/admin/discounts/{discount}'
 */
-const showForm = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const showForm = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
 })
@@ -300,7 +300,7 @@ const showForm = (args: { discount: string | number | { id: string | number } } 
 * @see app/Http/Controllers/Admin/DiscountController.php:71
 * @route '/admin/discounts/{discount}'
 */
-showForm.get = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+showForm.get = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
 })
@@ -310,7 +310,7 @@ showForm.get = (args: { discount: string | number | { id: string | number } } | 
 * @see app/Http/Controllers/Admin/DiscountController.php:71
 * @route '/admin/discounts/{discount}'
 */
-showForm.head = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+showForm.head = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
@@ -327,7 +327,7 @@ show.form = showForm
 * @see app/Http/Controllers/Admin/DiscountController.php:83
 * @route '/admin/discounts/{discount}/edit'
 */
-export const edit = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const edit = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
@@ -342,7 +342,7 @@ edit.definition = {
 * @see app/Http/Controllers/Admin/DiscountController.php:83
 * @route '/admin/discounts/{discount}/edit'
 */
-edit.url = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+edit.url = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { discount: args }
     }
@@ -375,7 +375,7 @@ edit.url = (args: { discount: string | number | { id: string | number } } | [dis
 * @see app/Http/Controllers/Admin/DiscountController.php:83
 * @route '/admin/discounts/{discount}/edit'
 */
-edit.get = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+edit.get = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
@@ -385,7 +385,7 @@ edit.get = (args: { discount: string | number | { id: string | number } } | [dis
 * @see app/Http/Controllers/Admin/DiscountController.php:83
 * @route '/admin/discounts/{discount}/edit'
 */
-edit.head = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+edit.head = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: edit.url(args, options),
     method: 'head',
 })
@@ -395,7 +395,7 @@ edit.head = (args: { discount: string | number | { id: string | number } } | [di
 * @see app/Http/Controllers/Admin/DiscountController.php:83
 * @route '/admin/discounts/{discount}/edit'
 */
-const editForm = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const editForm = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: edit.url(args, options),
     method: 'get',
 })
@@ -405,7 +405,7 @@ const editForm = (args: { discount: string | number | { id: string | number } } 
 * @see app/Http/Controllers/Admin/DiscountController.php:83
 * @route '/admin/discounts/{discount}/edit'
 */
-editForm.get = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+editForm.get = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: edit.url(args, options),
     method: 'get',
 })
@@ -415,7 +415,7 @@ editForm.get = (args: { discount: string | number | { id: string | number } } | 
 * @see app/Http/Controllers/Admin/DiscountController.php:83
 * @route '/admin/discounts/{discount}/edit'
 */
-editForm.head = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+editForm.head = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: edit.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
@@ -432,7 +432,7 @@ edit.form = editForm
 * @see app/Http/Controllers/Admin/DiscountController.php:97
 * @route '/admin/discounts/{discount}'
 */
-export const update = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const update = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -447,7 +447,7 @@ update.definition = {
 * @see app/Http/Controllers/Admin/DiscountController.php:97
 * @route '/admin/discounts/{discount}'
 */
-update.url = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+update.url = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { discount: args }
     }
@@ -480,7 +480,7 @@ update.url = (args: { discount: string | number | { id: string | number } } | [d
 * @see app/Http/Controllers/Admin/DiscountController.php:97
 * @route '/admin/discounts/{discount}'
 */
-update.put = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+update.put = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -490,7 +490,7 @@ update.put = (args: { discount: string | number | { id: string | number } } | [d
 * @see app/Http/Controllers/Admin/DiscountController.php:97
 * @route '/admin/discounts/{discount}'
 */
-update.patch = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+update.patch = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: update.url(args, options),
     method: 'patch',
 })
@@ -500,7 +500,7 @@ update.patch = (args: { discount: string | number | { id: string | number } } | 
 * @see app/Http/Controllers/Admin/DiscountController.php:97
 * @route '/admin/discounts/{discount}'
 */
-const updateForm = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const updateForm = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PUT',
@@ -515,7 +515,7 @@ const updateForm = (args: { discount: string | number | { id: string | number } 
 * @see app/Http/Controllers/Admin/DiscountController.php:97
 * @route '/admin/discounts/{discount}'
 */
-updateForm.put = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+updateForm.put = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PUT',
@@ -530,7 +530,7 @@ updateForm.put = (args: { discount: string | number | { id: string | number } } 
 * @see app/Http/Controllers/Admin/DiscountController.php:97
 * @route '/admin/discounts/{discount}'
 */
-updateForm.patch = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+updateForm.patch = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PATCH',
@@ -547,7 +547,7 @@ update.form = updateForm
 * @see app/Http/Controllers/Admin/DiscountController.php:110
 * @route '/admin/discounts/{discount}'
 */
-export const destroy = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroy = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -562,7 +562,7 @@ destroy.definition = {
 * @see app/Http/Controllers/Admin/DiscountController.php:110
 * @route '/admin/discounts/{discount}'
 */
-destroy.url = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+destroy.url = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { discount: args }
     }
@@ -595,7 +595,7 @@ destroy.url = (args: { discount: string | number | { id: string | number } } | [
 * @see app/Http/Controllers/Admin/DiscountController.php:110
 * @route '/admin/discounts/{discount}'
 */
-destroy.delete = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroy.delete = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -605,7 +605,7 @@ destroy.delete = (args: { discount: string | number | { id: string | number } } 
 * @see app/Http/Controllers/Admin/DiscountController.php:110
 * @route '/admin/discounts/{discount}'
 */
-const destroyForm = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const destroyForm = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: destroy.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'DELETE',
@@ -620,7 +620,7 @@ const destroyForm = (args: { discount: string | number | { id: string | number }
 * @see app/Http/Controllers/Admin/DiscountController.php:110
 * @route '/admin/discounts/{discount}'
 */
-destroyForm.delete = (args: { discount: string | number | { id: string | number } } | [discount: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+destroyForm.delete = (args: { discount: number | { id: number } } | [discount: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: destroy.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'DELETE',

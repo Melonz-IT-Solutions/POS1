@@ -222,7 +222,7 @@ store.form = storeForm
 * @see app/Http/Controllers/Admin/LayawayController.php:133
 * @route '/admin/layaway/{layaway}'
 */
-export const show = (args: { layaway: string | number | { id: string | number } } | [layaway: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const show = (args: { layaway: number | { id: number } } | [layaway: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -237,7 +237,7 @@ show.definition = {
 * @see app/Http/Controllers/Admin/LayawayController.php:133
 * @route '/admin/layaway/{layaway}'
 */
-show.url = (args: { layaway: string | number | { id: string | number } } | [layaway: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+show.url = (args: { layaway: number | { id: number } } | [layaway: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { layaway: args }
     }
@@ -270,7 +270,7 @@ show.url = (args: { layaway: string | number | { id: string | number } } | [laya
 * @see app/Http/Controllers/Admin/LayawayController.php:133
 * @route '/admin/layaway/{layaway}'
 */
-show.get = (args: { layaway: string | number | { id: string | number } } | [layaway: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+show.get = (args: { layaway: number | { id: number } } | [layaway: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -280,7 +280,7 @@ show.get = (args: { layaway: string | number | { id: string | number } } | [laya
 * @see app/Http/Controllers/Admin/LayawayController.php:133
 * @route '/admin/layaway/{layaway}'
 */
-show.head = (args: { layaway: string | number | { id: string | number } } | [layaway: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+show.head = (args: { layaway: number | { id: number } } | [layaway: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
     method: 'head',
 })
@@ -290,7 +290,7 @@ show.head = (args: { layaway: string | number | { id: string | number } } | [lay
 * @see app/Http/Controllers/Admin/LayawayController.php:133
 * @route '/admin/layaway/{layaway}'
 */
-const showForm = (args: { layaway: string | number | { id: string | number } } | [layaway: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const showForm = (args: { layaway: number | { id: number } } | [layaway: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
 })
@@ -300,7 +300,7 @@ const showForm = (args: { layaway: string | number | { id: string | number } } |
 * @see app/Http/Controllers/Admin/LayawayController.php:133
 * @route '/admin/layaway/{layaway}'
 */
-showForm.get = (args: { layaway: string | number | { id: string | number } } | [layaway: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+showForm.get = (args: { layaway: number | { id: number } } | [layaway: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
 })
@@ -310,7 +310,7 @@ showForm.get = (args: { layaway: string | number | { id: string | number } } | [
 * @see app/Http/Controllers/Admin/LayawayController.php:133
 * @route '/admin/layaway/{layaway}'
 */
-showForm.head = (args: { layaway: string | number | { id: string | number } } | [layaway: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+showForm.head = (args: { layaway: number | { id: number } } | [layaway: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
@@ -327,7 +327,7 @@ show.form = showForm
 * @see app/Http/Controllers/Admin/LayawayController.php:150
 * @route '/admin/layaway/{layaway}/payment'
 */
-export const payment = (args: { layaway: string | number | { id: string | number } } | [layaway: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const payment = (args: { layaway: number | { id: number } } | [layaway: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: payment.url(args, options),
     method: 'post',
 })
@@ -342,7 +342,7 @@ payment.definition = {
 * @see app/Http/Controllers/Admin/LayawayController.php:150
 * @route '/admin/layaway/{layaway}/payment'
 */
-payment.url = (args: { layaway: string | number | { id: string | number } } | [layaway: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+payment.url = (args: { layaway: number | { id: number } } | [layaway: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { layaway: args }
     }
@@ -375,7 +375,7 @@ payment.url = (args: { layaway: string | number | { id: string | number } } | [l
 * @see app/Http/Controllers/Admin/LayawayController.php:150
 * @route '/admin/layaway/{layaway}/payment'
 */
-payment.post = (args: { layaway: string | number | { id: string | number } } | [layaway: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+payment.post = (args: { layaway: number | { id: number } } | [layaway: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: payment.url(args, options),
     method: 'post',
 })
@@ -385,7 +385,7 @@ payment.post = (args: { layaway: string | number | { id: string | number } } | [
 * @see app/Http/Controllers/Admin/LayawayController.php:150
 * @route '/admin/layaway/{layaway}/payment'
 */
-const paymentForm = (args: { layaway: string | number | { id: string | number } } | [layaway: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const paymentForm = (args: { layaway: number | { id: number } } | [layaway: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: payment.url(args, options),
     method: 'post',
 })
@@ -395,7 +395,7 @@ const paymentForm = (args: { layaway: string | number | { id: string | number } 
 * @see app/Http/Controllers/Admin/LayawayController.php:150
 * @route '/admin/layaway/{layaway}/payment'
 */
-paymentForm.post = (args: { layaway: string | number | { id: string | number } } | [layaway: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+paymentForm.post = (args: { layaway: number | { id: number } } | [layaway: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: payment.url(args, options),
     method: 'post',
 })
@@ -407,7 +407,7 @@ payment.form = paymentForm
 * @see app/Http/Controllers/Admin/LayawayController.php:189
 * @route '/admin/layaway/{layaway}/cancel'
 */
-export const cancel = (args: { layaway: string | number | { id: string | number } } | [layaway: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const cancel = (args: { layaway: number | { id: number } } | [layaway: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cancel.url(args, options),
     method: 'post',
 })
@@ -422,7 +422,7 @@ cancel.definition = {
 * @see app/Http/Controllers/Admin/LayawayController.php:189
 * @route '/admin/layaway/{layaway}/cancel'
 */
-cancel.url = (args: { layaway: string | number | { id: string | number } } | [layaway: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+cancel.url = (args: { layaway: number | { id: number } } | [layaway: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { layaway: args }
     }
@@ -455,7 +455,7 @@ cancel.url = (args: { layaway: string | number | { id: string | number } } | [la
 * @see app/Http/Controllers/Admin/LayawayController.php:189
 * @route '/admin/layaway/{layaway}/cancel'
 */
-cancel.post = (args: { layaway: string | number | { id: string | number } } | [layaway: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+cancel.post = (args: { layaway: number | { id: number } } | [layaway: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cancel.url(args, options),
     method: 'post',
 })
@@ -465,7 +465,7 @@ cancel.post = (args: { layaway: string | number | { id: string | number } } | [l
 * @see app/Http/Controllers/Admin/LayawayController.php:189
 * @route '/admin/layaway/{layaway}/cancel'
 */
-const cancelForm = (args: { layaway: string | number | { id: string | number } } | [layaway: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const cancelForm = (args: { layaway: number | { id: number } } | [layaway: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: cancel.url(args, options),
     method: 'post',
 })
@@ -475,7 +475,7 @@ const cancelForm = (args: { layaway: string | number | { id: string | number } }
 * @see app/Http/Controllers/Admin/LayawayController.php:189
 * @route '/admin/layaway/{layaway}/cancel'
 */
-cancelForm.post = (args: { layaway: string | number | { id: string | number } } | [layaway: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+cancelForm.post = (args: { layaway: number | { id: number } } | [layaway: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: cancel.url(args, options),
     method: 'post',
 })

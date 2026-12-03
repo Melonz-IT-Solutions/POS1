@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 /**
 * @see \App\Http\Controllers\POS\SaleController::index
-* @see app/Http/Controllers/POS/SaleController.php:35
+* @see app/Http/Controllers/POS/SaleController.php:36
 * @route '/pos/sales'
 */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::index
-* @see app/Http/Controllers/POS/SaleController.php:35
+* @see app/Http/Controllers/POS/SaleController.php:36
 * @route '/pos/sales'
 */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::index
-* @see app/Http/Controllers/POS/SaleController.php:35
+* @see app/Http/Controllers/POS/SaleController.php:36
 * @route '/pos/sales'
 */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::index
-* @see app/Http/Controllers/POS/SaleController.php:35
+* @see app/Http/Controllers/POS/SaleController.php:36
 * @route '/pos/sales'
 */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::index
-* @see app/Http/Controllers/POS/SaleController.php:35
+* @see app/Http/Controllers/POS/SaleController.php:36
 * @route '/pos/sales'
 */
 const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -55,7 +55,7 @@ const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => (
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::index
-* @see app/Http/Controllers/POS/SaleController.php:35
+* @see app/Http/Controllers/POS/SaleController.php:36
 * @route '/pos/sales'
 */
 indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -65,7 +65,7 @@ indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::index
-* @see app/Http/Controllers/POS/SaleController.php:35
+* @see app/Http/Controllers/POS/SaleController.php:36
 * @route '/pos/sales'
 */
 indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -82,7 +82,7 @@ index.form = indexForm
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::exportMethod
-* @see app/Http/Controllers/POS/SaleController.php:50
+* @see app/Http/Controllers/POS/SaleController.php:51
 * @route '/pos/sales/export'
 */
 export const exportMethod = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -97,7 +97,7 @@ exportMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::exportMethod
-* @see app/Http/Controllers/POS/SaleController.php:50
+* @see app/Http/Controllers/POS/SaleController.php:51
 * @route '/pos/sales/export'
 */
 exportMethod.url = (options?: RouteQueryOptions) => {
@@ -106,7 +106,7 @@ exportMethod.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::exportMethod
-* @see app/Http/Controllers/POS/SaleController.php:50
+* @see app/Http/Controllers/POS/SaleController.php:51
 * @route '/pos/sales/export'
 */
 exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -116,7 +116,7 @@ exportMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::exportMethod
-* @see app/Http/Controllers/POS/SaleController.php:50
+* @see app/Http/Controllers/POS/SaleController.php:51
 * @route '/pos/sales/export'
 */
 exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -126,7 +126,7 @@ exportMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::exportMethod
-* @see app/Http/Controllers/POS/SaleController.php:50
+* @see app/Http/Controllers/POS/SaleController.php:51
 * @route '/pos/sales/export'
 */
 const exportMethodForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -136,7 +136,7 @@ const exportMethodForm = (options?: RouteQueryOptions): RouteFormDefinition<'get
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::exportMethod
-* @see app/Http/Controllers/POS/SaleController.php:50
+* @see app/Http/Controllers/POS/SaleController.php:51
 * @route '/pos/sales/export'
 */
 exportMethodForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -146,7 +146,7 @@ exportMethodForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'>
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::exportMethod
-* @see app/Http/Controllers/POS/SaleController.php:50
+* @see app/Http/Controllers/POS/SaleController.php:51
 * @route '/pos/sales/export'
 */
 exportMethodForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -163,7 +163,7 @@ exportMethod.form = exportMethodForm
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::held
-* @see app/Http/Controllers/POS/SaleController.php:267
+* @see app/Http/Controllers/POS/SaleController.php:293
 * @route '/pos/sales/held'
 */
 export const held = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -178,7 +178,7 @@ held.definition = {
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::held
-* @see app/Http/Controllers/POS/SaleController.php:267
+* @see app/Http/Controllers/POS/SaleController.php:293
 * @route '/pos/sales/held'
 */
 held.url = (options?: RouteQueryOptions) => {
@@ -187,7 +187,7 @@ held.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::held
-* @see app/Http/Controllers/POS/SaleController.php:267
+* @see app/Http/Controllers/POS/SaleController.php:293
 * @route '/pos/sales/held'
 */
 held.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -197,7 +197,7 @@ held.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::held
-* @see app/Http/Controllers/POS/SaleController.php:267
+* @see app/Http/Controllers/POS/SaleController.php:293
 * @route '/pos/sales/held'
 */
 held.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -207,7 +207,7 @@ held.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::held
-* @see app/Http/Controllers/POS/SaleController.php:267
+* @see app/Http/Controllers/POS/SaleController.php:293
 * @route '/pos/sales/held'
 */
 const heldForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -217,7 +217,7 @@ const heldForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::held
-* @see app/Http/Controllers/POS/SaleController.php:267
+* @see app/Http/Controllers/POS/SaleController.php:293
 * @route '/pos/sales/held'
 */
 heldForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -227,7 +227,7 @@ heldForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::held
-* @see app/Http/Controllers/POS/SaleController.php:267
+* @see app/Http/Controllers/POS/SaleController.php:293
 * @route '/pos/sales/held'
 */
 heldForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -244,10 +244,10 @@ held.form = heldForm
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::receipt
-* @see app/Http/Controllers/POS/SaleController.php:88
+* @see app/Http/Controllers/POS/SaleController.php:89
 * @route '/pos/sales/{sale}/receipt'
 */
-export const receipt = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const receipt = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: receipt.url(args, options),
     method: 'get',
 })
@@ -259,10 +259,10 @@ receipt.definition = {
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::receipt
-* @see app/Http/Controllers/POS/SaleController.php:88
+* @see app/Http/Controllers/POS/SaleController.php:89
 * @route '/pos/sales/{sale}/receipt'
 */
-receipt.url = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+receipt.url = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { sale: args }
     }
@@ -292,50 +292,50 @@ receipt.url = (args: { sale: string | number | { id: string | number } } | [sale
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::receipt
-* @see app/Http/Controllers/POS/SaleController.php:88
+* @see app/Http/Controllers/POS/SaleController.php:89
 * @route '/pos/sales/{sale}/receipt'
 */
-receipt.get = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+receipt.get = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: receipt.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::receipt
-* @see app/Http/Controllers/POS/SaleController.php:88
+* @see app/Http/Controllers/POS/SaleController.php:89
 * @route '/pos/sales/{sale}/receipt'
 */
-receipt.head = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+receipt.head = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: receipt.url(args, options),
     method: 'head',
 })
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::receipt
-* @see app/Http/Controllers/POS/SaleController.php:88
+* @see app/Http/Controllers/POS/SaleController.php:89
 * @route '/pos/sales/{sale}/receipt'
 */
-const receiptForm = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const receiptForm = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: receipt.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::receipt
-* @see app/Http/Controllers/POS/SaleController.php:88
+* @see app/Http/Controllers/POS/SaleController.php:89
 * @route '/pos/sales/{sale}/receipt'
 */
-receiptForm.get = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+receiptForm.get = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: receipt.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::receipt
-* @see app/Http/Controllers/POS/SaleController.php:88
+* @see app/Http/Controllers/POS/SaleController.php:89
 * @route '/pos/sales/{sale}/receipt'
 */
-receiptForm.head = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+receiptForm.head = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: receipt.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
@@ -349,10 +349,10 @@ receipt.form = receiptForm
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::show
-* @see app/Http/Controllers/POS/SaleController.php:107
+* @see app/Http/Controllers/POS/SaleController.php:108
 * @route '/pos/sales/{sale}'
 */
-export const show = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const show = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -364,10 +364,10 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::show
-* @see app/Http/Controllers/POS/SaleController.php:107
+* @see app/Http/Controllers/POS/SaleController.php:108
 * @route '/pos/sales/{sale}'
 */
-show.url = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+show.url = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { sale: args }
     }
@@ -397,50 +397,50 @@ show.url = (args: { sale: string | number | { id: string | number } } | [sale: s
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::show
-* @see app/Http/Controllers/POS/SaleController.php:107
+* @see app/Http/Controllers/POS/SaleController.php:108
 * @route '/pos/sales/{sale}'
 */
-show.get = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+show.get = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::show
-* @see app/Http/Controllers/POS/SaleController.php:107
+* @see app/Http/Controllers/POS/SaleController.php:108
 * @route '/pos/sales/{sale}'
 */
-show.head = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+show.head = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
     method: 'head',
 })
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::show
-* @see app/Http/Controllers/POS/SaleController.php:107
+* @see app/Http/Controllers/POS/SaleController.php:108
 * @route '/pos/sales/{sale}'
 */
-const showForm = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const showForm = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::show
-* @see app/Http/Controllers/POS/SaleController.php:107
+* @see app/Http/Controllers/POS/SaleController.php:108
 * @route '/pos/sales/{sale}'
 */
-showForm.get = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+showForm.get = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::show
-* @see app/Http/Controllers/POS/SaleController.php:107
+* @see app/Http/Controllers/POS/SaleController.php:108
 * @route '/pos/sales/{sale}'
 */
-showForm.head = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+showForm.head = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
@@ -454,7 +454,7 @@ show.form = showForm
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::store
-* @see app/Http/Controllers/POS/SaleController.php:118
+* @see app/Http/Controllers/POS/SaleController.php:119
 * @route '/pos/sales'
 */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -469,7 +469,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::store
-* @see app/Http/Controllers/POS/SaleController.php:118
+* @see app/Http/Controllers/POS/SaleController.php:119
 * @route '/pos/sales'
 */
 store.url = (options?: RouteQueryOptions) => {
@@ -478,7 +478,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::store
-* @see app/Http/Controllers/POS/SaleController.php:118
+* @see app/Http/Controllers/POS/SaleController.php:119
 * @route '/pos/sales'
 */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -488,7 +488,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::store
-* @see app/Http/Controllers/POS/SaleController.php:118
+* @see app/Http/Controllers/POS/SaleController.php:119
 * @route '/pos/sales'
 */
 const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -498,7 +498,7 @@ const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => 
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::store
-* @see app/Http/Controllers/POS/SaleController.php:118
+* @see app/Http/Controllers/POS/SaleController.php:119
 * @route '/pos/sales'
 */
 storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -510,7 +510,7 @@ store.form = storeForm
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::hold
-* @see app/Http/Controllers/POS/SaleController.php:165
+* @see app/Http/Controllers/POS/SaleController.php:166
 * @route '/pos/sales/hold'
 */
 export const hold = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -525,7 +525,7 @@ hold.definition = {
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::hold
-* @see app/Http/Controllers/POS/SaleController.php:165
+* @see app/Http/Controllers/POS/SaleController.php:166
 * @route '/pos/sales/hold'
 */
 hold.url = (options?: RouteQueryOptions) => {
@@ -534,7 +534,7 @@ hold.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::hold
-* @see app/Http/Controllers/POS/SaleController.php:165
+* @see app/Http/Controllers/POS/SaleController.php:166
 * @route '/pos/sales/hold'
 */
 hold.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -544,7 +544,7 @@ hold.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::hold
-* @see app/Http/Controllers/POS/SaleController.php:165
+* @see app/Http/Controllers/POS/SaleController.php:166
 * @route '/pos/sales/hold'
 */
 const holdForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -554,7 +554,7 @@ const holdForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => (
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::hold
-* @see app/Http/Controllers/POS/SaleController.php:165
+* @see app/Http/Controllers/POS/SaleController.php:166
 * @route '/pos/sales/hold'
 */
 holdForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -566,10 +566,10 @@ hold.form = holdForm
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::resume
-* @see app/Http/Controllers/POS/SaleController.php:194
+* @see app/Http/Controllers/POS/SaleController.php:195
 * @route '/pos/sales/{sale}/resume'
 */
-export const resume = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const resume = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: resume.url(args, options),
     method: 'post',
 })
@@ -581,10 +581,10 @@ resume.definition = {
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::resume
-* @see app/Http/Controllers/POS/SaleController.php:194
+* @see app/Http/Controllers/POS/SaleController.php:195
 * @route '/pos/sales/{sale}/resume'
 */
-resume.url = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+resume.url = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { sale: args }
     }
@@ -614,30 +614,30 @@ resume.url = (args: { sale: string | number | { id: string | number } } | [sale:
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::resume
-* @see app/Http/Controllers/POS/SaleController.php:194
+* @see app/Http/Controllers/POS/SaleController.php:195
 * @route '/pos/sales/{sale}/resume'
 */
-resume.post = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+resume.post = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: resume.url(args, options),
     method: 'post',
 })
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::resume
-* @see app/Http/Controllers/POS/SaleController.php:194
+* @see app/Http/Controllers/POS/SaleController.php:195
 * @route '/pos/sales/{sale}/resume'
 */
-const resumeForm = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const resumeForm = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: resume.url(args, options),
     method: 'post',
 })
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::resume
-* @see app/Http/Controllers/POS/SaleController.php:194
+* @see app/Http/Controllers/POS/SaleController.php:195
 * @route '/pos/sales/{sale}/resume'
 */
-resumeForm.post = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+resumeForm.post = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: resume.url(args, options),
     method: 'post',
 })
@@ -646,10 +646,10 @@ resume.form = resumeForm
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::cancelHeld
-* @see app/Http/Controllers/POS/SaleController.php:209
+* @see app/Http/Controllers/POS/SaleController.php:210
 * @route '/pos/sales/{sale}/held'
 */
-export const cancelHeld = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const cancelHeld = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: cancelHeld.url(args, options),
     method: 'delete',
 })
@@ -661,10 +661,10 @@ cancelHeld.definition = {
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::cancelHeld
-* @see app/Http/Controllers/POS/SaleController.php:209
+* @see app/Http/Controllers/POS/SaleController.php:210
 * @route '/pos/sales/{sale}/held'
 */
-cancelHeld.url = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+cancelHeld.url = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { sale: args }
     }
@@ -694,20 +694,20 @@ cancelHeld.url = (args: { sale: string | number | { id: string | number } } | [s
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::cancelHeld
-* @see app/Http/Controllers/POS/SaleController.php:209
+* @see app/Http/Controllers/POS/SaleController.php:210
 * @route '/pos/sales/{sale}/held'
 */
-cancelHeld.delete = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+cancelHeld.delete = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: cancelHeld.url(args, options),
     method: 'delete',
 })
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::cancelHeld
-* @see app/Http/Controllers/POS/SaleController.php:209
+* @see app/Http/Controllers/POS/SaleController.php:210
 * @route '/pos/sales/{sale}/held'
 */
-const cancelHeldForm = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const cancelHeldForm = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: cancelHeld.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'DELETE',
@@ -719,10 +719,10 @@ const cancelHeldForm = (args: { sale: string | number | { id: string | number } 
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::cancelHeld
-* @see app/Http/Controllers/POS/SaleController.php:209
+* @see app/Http/Controllers/POS/SaleController.php:210
 * @route '/pos/sales/{sale}/held'
 */
-cancelHeldForm.delete = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+cancelHeldForm.delete = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: cancelHeld.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'DELETE',
@@ -736,10 +736,10 @@ cancelHeld.form = cancelHeldForm
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::voidMethod
-* @see app/Http/Controllers/POS/SaleController.php:220
+* @see app/Http/Controllers/POS/SaleController.php:221
 * @route '/pos/sales/{sale}/void'
 */
-export const voidMethod = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const voidMethod = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: voidMethod.url(args, options),
     method: 'post',
 })
@@ -751,10 +751,10 @@ voidMethod.definition = {
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::voidMethod
-* @see app/Http/Controllers/POS/SaleController.php:220
+* @see app/Http/Controllers/POS/SaleController.php:221
 * @route '/pos/sales/{sale}/void'
 */
-voidMethod.url = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+voidMethod.url = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { sale: args }
     }
@@ -784,30 +784,30 @@ voidMethod.url = (args: { sale: string | number | { id: string | number } } | [s
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::voidMethod
-* @see app/Http/Controllers/POS/SaleController.php:220
+* @see app/Http/Controllers/POS/SaleController.php:221
 * @route '/pos/sales/{sale}/void'
 */
-voidMethod.post = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+voidMethod.post = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: voidMethod.url(args, options),
     method: 'post',
 })
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::voidMethod
-* @see app/Http/Controllers/POS/SaleController.php:220
+* @see app/Http/Controllers/POS/SaleController.php:221
 * @route '/pos/sales/{sale}/void'
 */
-const voidMethodForm = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const voidMethodForm = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: voidMethod.url(args, options),
     method: 'post',
 })
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::voidMethod
-* @see app/Http/Controllers/POS/SaleController.php:220
+* @see app/Http/Controllers/POS/SaleController.php:221
 * @route '/pos/sales/{sale}/void'
 */
-voidMethodForm.post = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+voidMethodForm.post = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: voidMethod.url(args, options),
     method: 'post',
 })
@@ -816,10 +816,10 @@ voidMethod.form = voidMethodForm
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::refund
-* @see app/Http/Controllers/POS/SaleController.php:236
+* @see app/Http/Controllers/POS/SaleController.php:262
 * @route '/pos/sales/{sale}/refund'
 */
-export const refund = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const refund = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: refund.url(args, options),
     method: 'post',
 })
@@ -831,10 +831,10 @@ refund.definition = {
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::refund
-* @see app/Http/Controllers/POS/SaleController.php:236
+* @see app/Http/Controllers/POS/SaleController.php:262
 * @route '/pos/sales/{sale}/refund'
 */
-refund.url = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+refund.url = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { sale: args }
     }
@@ -864,30 +864,30 @@ refund.url = (args: { sale: string | number | { id: string | number } } | [sale:
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::refund
-* @see app/Http/Controllers/POS/SaleController.php:236
+* @see app/Http/Controllers/POS/SaleController.php:262
 * @route '/pos/sales/{sale}/refund'
 */
-refund.post = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+refund.post = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: refund.url(args, options),
     method: 'post',
 })
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::refund
-* @see app/Http/Controllers/POS/SaleController.php:236
+* @see app/Http/Controllers/POS/SaleController.php:262
 * @route '/pos/sales/{sale}/refund'
 */
-const refundForm = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const refundForm = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: refund.url(args, options),
     method: 'post',
 })
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::refund
-* @see app/Http/Controllers/POS/SaleController.php:236
+* @see app/Http/Controllers/POS/SaleController.php:262
 * @route '/pos/sales/{sale}/refund'
 */
-refundForm.post = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+refundForm.post = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: refund.url(args, options),
     method: 'post',
 })
@@ -896,10 +896,10 @@ refund.form = refundForm
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::emailReceipt
-* @see app/Http/Controllers/POS/SaleController.php:253
+* @see app/Http/Controllers/POS/SaleController.php:279
 * @route '/pos/sales/{sale}/email-receipt'
 */
-export const emailReceipt = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const emailReceipt = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: emailReceipt.url(args, options),
     method: 'post',
 })
@@ -911,10 +911,10 @@ emailReceipt.definition = {
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::emailReceipt
-* @see app/Http/Controllers/POS/SaleController.php:253
+* @see app/Http/Controllers/POS/SaleController.php:279
 * @route '/pos/sales/{sale}/email-receipt'
 */
-emailReceipt.url = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+emailReceipt.url = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { sale: args }
     }
@@ -944,30 +944,30 @@ emailReceipt.url = (args: { sale: string | number | { id: string | number } } | 
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::emailReceipt
-* @see app/Http/Controllers/POS/SaleController.php:253
+* @see app/Http/Controllers/POS/SaleController.php:279
 * @route '/pos/sales/{sale}/email-receipt'
 */
-emailReceipt.post = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+emailReceipt.post = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: emailReceipt.url(args, options),
     method: 'post',
 })
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::emailReceipt
-* @see app/Http/Controllers/POS/SaleController.php:253
+* @see app/Http/Controllers/POS/SaleController.php:279
 * @route '/pos/sales/{sale}/email-receipt'
 */
-const emailReceiptForm = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const emailReceiptForm = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: emailReceipt.url(args, options),
     method: 'post',
 })
 
 /**
 * @see \App\Http\Controllers\POS\SaleController::emailReceipt
-* @see app/Http/Controllers/POS/SaleController.php:253
+* @see app/Http/Controllers/POS/SaleController.php:279
 * @route '/pos/sales/{sale}/email-receipt'
 */
-emailReceiptForm.post = (args: { sale: string | number | { id: string | number } } | [sale: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+emailReceiptForm.post = (args: { sale: number | { id: number } } | [sale: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: emailReceipt.url(args, options),
     method: 'post',
 })

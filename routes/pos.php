@@ -4,6 +4,7 @@ use App\Http\Controllers\POS\CustomerLookupController;
 use App\Http\Controllers\POS\POSScreenController;
 use App\Http\Controllers\POS\ProductLookupController;
 use App\Http\Controllers\POS\SaleController;
+use App\Http\Controllers\POS\SessionPinController;
 use App\Http\Controllers\POS\ShiftController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,10 +18,13 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::middleware(['auth', 'verified'])->prefix('pos')->name('pos.')->group(function () {
+Route::middleware(['auth', 'verified', 'tenant-user'])->prefix('pos')->name('pos.')->group(function () {
 
     // ── Cashier Screen ───────────────────────────────────────────────
     Route::get('/', [POSScreenController::class, 'index'])->name('index');
+
+    // ── Session PIN lock ─────────────────────────────────────────────
+    Route::post('session/verify-pin', [SessionPinController::class, 'verify'])->name('session.verify-pin');
 
     // ── Product Lookup (AJAX) ────────────────────────────────────────
     Route::prefix('products')->name('products.')->group(function () {
@@ -49,12 +53,14 @@ Route::middleware(['auth', 'verified'])->prefix('pos')->name('pos.')->group(func
         Route::get('held', [SaleController::class, 'heldList'])->name('held');
         Route::get('{sale}/receipt', [SaleController::class, 'receipt'])->name('receipt');
         Route::get('{sale}', [SaleController::class, 'show'])->name('show');
-        Route::post('/', [SaleController::class, 'store'])->name('store');
+        Route::post('/', [SaleController::class, 'store'])->name('store')->middleware('limit:transactions');
         Route::post('hold', [SaleController::class, 'hold'])->name('hold');
         Route::post('{sale}/resume', [SaleController::class, 'resume'])->name('resume');
         Route::delete('{sale}/held', [SaleController::class, 'cancelHeld'])->name('cancel-held');
         Route::post('{sale}/void', [SaleController::class, 'void'])->name('void');
         Route::post('{sale}/refund', [SaleController::class, 'refund'])->name('refund');
-        Route::post('{sale}/email-receipt', [SaleController::class, 'emailReceipt'])->name('email-receipt');
+        Route::post('{sale}/email-receipt', [SaleController::class, 'emailReceipt'])
+            ->middleware('feature:email_receipts')
+            ->name('email-receipt');
     });
 });

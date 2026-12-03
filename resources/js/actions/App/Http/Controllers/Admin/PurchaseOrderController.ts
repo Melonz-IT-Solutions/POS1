@@ -1,7 +1,7 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../../../wayfinder'
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::index
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:27
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:29
 * @route '/admin/purchases'
 */
 export const index = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -16,7 +16,7 @@ index.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::index
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:27
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:29
 * @route '/admin/purchases'
 */
 index.url = (options?: RouteQueryOptions) => {
@@ -25,7 +25,7 @@ index.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::index
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:27
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:29
 * @route '/admin/purchases'
 */
 index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -35,7 +35,7 @@ index.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::index
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:27
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:29
 * @route '/admin/purchases'
 */
 index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -45,7 +45,7 @@ index.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::index
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:27
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:29
 * @route '/admin/purchases'
 */
 const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -55,7 +55,7 @@ const indexForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => (
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::index
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:27
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:29
 * @route '/admin/purchases'
 */
 indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -65,7 +65,7 @@ indexForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::index
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:27
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:29
 * @route '/admin/purchases'
 */
 indexForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -82,7 +82,7 @@ index.form = indexForm
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::create
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:55
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:57
 * @route '/admin/purchases/create'
 */
 export const create = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -97,7 +97,7 @@ create.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::create
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:55
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:57
 * @route '/admin/purchases/create'
 */
 create.url = (options?: RouteQueryOptions) => {
@@ -106,7 +106,7 @@ create.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::create
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:55
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:57
 * @route '/admin/purchases/create'
 */
 create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
@@ -116,7 +116,7 @@ create.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::create
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:55
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:57
 * @route '/admin/purchases/create'
 */
 create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
@@ -126,7 +126,7 @@ create.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::create
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:55
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:57
 * @route '/admin/purchases/create'
 */
 const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -136,7 +136,7 @@ const createForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => 
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::create
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:55
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:57
 * @route '/admin/purchases/create'
 */
 createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -146,7 +146,7 @@ createForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::create
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:55
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:57
 * @route '/admin/purchases/create'
 */
 createForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
@@ -163,7 +163,7 @@ create.form = createForm
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::store
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:72
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:74
 * @route '/admin/purchases'
 */
 export const store = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -178,7 +178,7 @@ store.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::store
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:72
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:74
 * @route '/admin/purchases'
 */
 store.url = (options?: RouteQueryOptions) => {
@@ -187,7 +187,7 @@ store.url = (options?: RouteQueryOptions) => {
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::store
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:72
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:74
 * @route '/admin/purchases'
 */
 store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
@@ -197,7 +197,7 @@ store.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::store
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:72
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:74
 * @route '/admin/purchases'
 */
 const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -207,7 +207,7 @@ const storeForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => 
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::store
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:72
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:74
 * @route '/admin/purchases'
 */
 storeForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
@@ -219,10 +219,10 @@ store.form = storeForm
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::edit
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:151
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:153
 * @route '/admin/purchases/{purchase}/edit'
 */
-export const edit = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const edit = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
@@ -234,10 +234,10 @@ edit.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::edit
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:151
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:153
 * @route '/admin/purchases/{purchase}/edit'
 */
-edit.url = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+edit.url = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { purchase: args }
     }
@@ -267,50 +267,50 @@ edit.url = (args: { purchase: string | number | { id: string | number } } | [pur
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::edit
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:151
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:153
 * @route '/admin/purchases/{purchase}/edit'
 */
-edit.get = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+edit.get = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::edit
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:151
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:153
 * @route '/admin/purchases/{purchase}/edit'
 */
-edit.head = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+edit.head = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: edit.url(args, options),
     method: 'head',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::edit
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:151
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:153
 * @route '/admin/purchases/{purchase}/edit'
 */
-const editForm = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const editForm = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: edit.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::edit
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:151
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:153
 * @route '/admin/purchases/{purchase}/edit'
 */
-editForm.get = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+editForm.get = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: edit.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::edit
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:151
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:153
 * @route '/admin/purchases/{purchase}/edit'
 */
-editForm.head = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+editForm.head = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: edit.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
@@ -324,10 +324,10 @@ edit.form = editForm
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::update
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:172
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:174
 * @route '/admin/purchases/{purchase}'
 */
-export const update = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const update = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -339,10 +339,10 @@ update.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::update
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:172
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:174
 * @route '/admin/purchases/{purchase}'
 */
-update.url = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+update.url = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { purchase: args }
     }
@@ -372,30 +372,30 @@ update.url = (args: { purchase: string | number | { id: string | number } } | [p
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::update
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:172
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:174
 * @route '/admin/purchases/{purchase}'
 */
-update.put = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+update.put = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::update
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:172
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:174
 * @route '/admin/purchases/{purchase}'
 */
-update.patch = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+update.patch = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: update.url(args, options),
     method: 'patch',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::update
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:172
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:174
 * @route '/admin/purchases/{purchase}'
 */
-const updateForm = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const updateForm = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PUT',
@@ -407,10 +407,10 @@ const updateForm = (args: { purchase: string | number | { id: string | number } 
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::update
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:172
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:174
 * @route '/admin/purchases/{purchase}'
 */
-updateForm.put = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+updateForm.put = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PUT',
@@ -422,10 +422,10 @@ updateForm.put = (args: { purchase: string | number | { id: string | number } } 
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::update
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:172
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:174
 * @route '/admin/purchases/{purchase}'
 */
-updateForm.patch = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+updateForm.patch = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PATCH',
@@ -439,10 +439,10 @@ update.form = updateForm
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::destroy
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:214
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:216
 * @route '/admin/purchases/{purchase}'
 */
-export const destroy = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroy = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -454,10 +454,10 @@ destroy.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::destroy
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:214
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:216
 * @route '/admin/purchases/{purchase}'
 */
-destroy.url = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+destroy.url = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { purchase: args }
     }
@@ -487,20 +487,20 @@ destroy.url = (args: { purchase: string | number | { id: string | number } } | [
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::destroy
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:214
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:216
 * @route '/admin/purchases/{purchase}'
 */
-destroy.delete = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroy.delete = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::destroy
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:214
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:216
 * @route '/admin/purchases/{purchase}'
 */
-const destroyForm = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const destroyForm = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: destroy.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'DELETE',
@@ -512,10 +512,10 @@ const destroyForm = (args: { purchase: string | number | { id: string | number }
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::destroy
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:214
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:216
 * @route '/admin/purchases/{purchase}'
 */
-destroyForm.delete = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+destroyForm.delete = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: destroy.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'DELETE',
@@ -529,10 +529,10 @@ destroy.form = destroyForm
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::print
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:114
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:116
 * @route '/admin/purchases/{purchase}/print'
 */
-export const print = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const print = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: print.url(args, options),
     method: 'get',
 })
@@ -544,10 +544,10 @@ print.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::print
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:114
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:116
 * @route '/admin/purchases/{purchase}/print'
 */
-print.url = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+print.url = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { purchase: args }
     }
@@ -577,50 +577,50 @@ print.url = (args: { purchase: string | number | { id: string | number } } | [pu
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::print
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:114
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:116
 * @route '/admin/purchases/{purchase}/print'
 */
-print.get = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+print.get = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: print.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::print
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:114
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:116
 * @route '/admin/purchases/{purchase}/print'
 */
-print.head = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+print.head = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: print.url(args, options),
     method: 'head',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::print
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:114
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:116
 * @route '/admin/purchases/{purchase}/print'
 */
-const printForm = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const printForm = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: print.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::print
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:114
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:116
 * @route '/admin/purchases/{purchase}/print'
 */
-printForm.get = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+printForm.get = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: print.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::print
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:114
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:116
 * @route '/admin/purchases/{purchase}/print'
 */
-printForm.head = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+printForm.head = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: print.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
@@ -634,10 +634,10 @@ print.form = printForm
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::show
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:134
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:136
 * @route '/admin/purchases/{purchase}'
 */
-export const show = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const show = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -649,10 +649,10 @@ show.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::show
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:134
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:136
 * @route '/admin/purchases/{purchase}'
 */
-show.url = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+show.url = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { purchase: args }
     }
@@ -682,50 +682,50 @@ show.url = (args: { purchase: string | number | { id: string | number } } | [pur
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::show
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:134
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:136
 * @route '/admin/purchases/{purchase}'
 */
-show.get = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+show.get = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::show
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:134
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:136
 * @route '/admin/purchases/{purchase}'
 */
-show.head = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+show.head = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
     method: 'head',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::show
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:134
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:136
 * @route '/admin/purchases/{purchase}'
 */
-const showForm = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const showForm = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::show
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:134
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:136
 * @route '/admin/purchases/{purchase}'
 */
-showForm.get = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+showForm.get = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::show
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:134
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:136
 * @route '/admin/purchases/{purchase}'
 */
-showForm.head = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+showForm.head = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
@@ -739,10 +739,10 @@ show.form = showForm
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::markOrdered
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:226
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:228
 * @route '/admin/purchases/{purchase}/mark-ordered'
 */
-export const markOrdered = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const markOrdered = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: markOrdered.url(args, options),
     method: 'post',
 })
@@ -754,10 +754,10 @@ markOrdered.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::markOrdered
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:226
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:228
 * @route '/admin/purchases/{purchase}/mark-ordered'
 */
-markOrdered.url = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+markOrdered.url = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { purchase: args }
     }
@@ -787,30 +787,30 @@ markOrdered.url = (args: { purchase: string | number | { id: string | number } }
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::markOrdered
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:226
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:228
 * @route '/admin/purchases/{purchase}/mark-ordered'
 */
-markOrdered.post = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+markOrdered.post = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: markOrdered.url(args, options),
     method: 'post',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::markOrdered
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:226
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:228
 * @route '/admin/purchases/{purchase}/mark-ordered'
 */
-const markOrderedForm = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const markOrderedForm = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: markOrdered.url(args, options),
     method: 'post',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::markOrdered
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:226
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:228
 * @route '/admin/purchases/{purchase}/mark-ordered'
 */
-markOrderedForm.post = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+markOrderedForm.post = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: markOrdered.url(args, options),
     method: 'post',
 })
@@ -819,10 +819,10 @@ markOrdered.form = markOrderedForm
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::cancel
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:237
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:239
 * @route '/admin/purchases/{purchase}/cancel'
 */
-export const cancel = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const cancel = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cancel.url(args, options),
     method: 'post',
 })
@@ -834,10 +834,10 @@ cancel.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::cancel
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:237
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:239
 * @route '/admin/purchases/{purchase}/cancel'
 */
-cancel.url = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+cancel.url = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { purchase: args }
     }
@@ -867,30 +867,30 @@ cancel.url = (args: { purchase: string | number | { id: string | number } } | [p
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::cancel
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:237
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:239
 * @route '/admin/purchases/{purchase}/cancel'
 */
-cancel.post = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+cancel.post = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cancel.url(args, options),
     method: 'post',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::cancel
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:237
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:239
 * @route '/admin/purchases/{purchase}/cancel'
 */
-const cancelForm = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const cancelForm = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: cancel.url(args, options),
     method: 'post',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::cancel
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:237
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:239
 * @route '/admin/purchases/{purchase}/cancel'
 */
-cancelForm.post = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+cancelForm.post = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: cancel.url(args, options),
     method: 'post',
 })
@@ -899,10 +899,10 @@ cancel.form = cancelForm
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::receive
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:252
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:254
 * @route '/admin/purchases/{purchase}/receive'
 */
-export const receive = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const receive = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: receive.url(args, options),
     method: 'get',
 })
@@ -914,10 +914,10 @@ receive.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::receive
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:252
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:254
 * @route '/admin/purchases/{purchase}/receive'
 */
-receive.url = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+receive.url = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { purchase: args }
     }
@@ -947,50 +947,50 @@ receive.url = (args: { purchase: string | number | { id: string | number } } | [
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::receive
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:252
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:254
 * @route '/admin/purchases/{purchase}/receive'
 */
-receive.get = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+receive.get = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: receive.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::receive
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:252
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:254
 * @route '/admin/purchases/{purchase}/receive'
 */
-receive.head = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+receive.head = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: receive.url(args, options),
     method: 'head',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::receive
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:252
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:254
 * @route '/admin/purchases/{purchase}/receive'
 */
-const receiveForm = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const receiveForm = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: receive.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::receive
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:252
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:254
 * @route '/admin/purchases/{purchase}/receive'
 */
-receiveForm.get = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+receiveForm.get = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: receive.url(args, options),
     method: 'get',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::receive
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:252
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:254
 * @route '/admin/purchases/{purchase}/receive'
 */
-receiveForm.head = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+receiveForm.head = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: receive.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
@@ -1004,10 +1004,10 @@ receive.form = receiveForm
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::storeReceipt
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:268
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:270
 * @route '/admin/purchases/{purchase}/receive'
 */
-export const storeReceipt = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const storeReceipt = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: storeReceipt.url(args, options),
     method: 'post',
 })
@@ -1019,10 +1019,10 @@ storeReceipt.definition = {
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::storeReceipt
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:268
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:270
 * @route '/admin/purchases/{purchase}/receive'
 */
-storeReceipt.url = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+storeReceipt.url = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { purchase: args }
     }
@@ -1052,30 +1052,30 @@ storeReceipt.url = (args: { purchase: string | number | { id: string | number } 
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::storeReceipt
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:268
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:270
 * @route '/admin/purchases/{purchase}/receive'
 */
-storeReceipt.post = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+storeReceipt.post = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: storeReceipt.url(args, options),
     method: 'post',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::storeReceipt
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:268
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:270
 * @route '/admin/purchases/{purchase}/receive'
 */
-const storeReceiptForm = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const storeReceiptForm = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: storeReceipt.url(args, options),
     method: 'post',
 })
 
 /**
 * @see \App\Http\Controllers\Admin\PurchaseOrderController::storeReceipt
-* @see app/Http/Controllers/Admin/PurchaseOrderController.php:268
+* @see app/Http/Controllers/Admin/PurchaseOrderController.php:270
 * @route '/admin/purchases/{purchase}/receive'
 */
-storeReceiptForm.post = (args: { purchase: string | number | { id: string | number } } | [purchase: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+storeReceiptForm.post = (args: { purchase: number | { id: number } } | [purchase: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: storeReceipt.url(args, options),
     method: 'post',
 })

@@ -5,6 +5,7 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import AuthLayout from '@/layouts/AuthLayout.vue';
 import SettingsLayout from '@/layouts/settings/Layout.vue';
 import { initializeFlashToast } from '@/lib/flashToast';
+import CookieConsentPlugin from '@/plugins/cookieconsent';
 
 const appName = import.meta.env.VITE_APP_NAME || 'POS System';
 const pinia   = createPinia();
@@ -25,6 +26,7 @@ void createInertiaApp({
     },
     withApp: (app) => {
         app.use(pinia);
+        app.use(CookieConsentPlugin);
         app.directive('focus', {
             mounted: (el: HTMLElement, shouldFocus) => {
                 if (shouldFocus.value !== false) {

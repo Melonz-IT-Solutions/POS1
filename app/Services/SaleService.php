@@ -13,6 +13,8 @@ use App\Models\Product;
 use App\Models\Sale;
 use App\Models\Setting;
 use App\Models\User;
+use App\Services\TenantContext;
+use App\Services\TenantSequenceService;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
 
@@ -22,6 +24,9 @@ class SaleService
         private readonly TaxService $taxService,
         private readonly DiscountService $discountService,
         private readonly InventoryService $inventoryService,
+        private readonly TenantSequenceService $sequences,
+        private readonly TenantContext $tenantContext,
+        private readonly WebhookDispatchService $webhooks,
     ) {}
 
     public function createFromCart(CreateSaleData $data, User $cashier): Sale
@@ -33,7 +38,7 @@ class SaleService
 
             $shift = $cashier->currentShift();
 
-            $receiptNumber = $this->generateReceiptNumber();
+            $receiptNumber = $this->generateReceiptNumber('');
 
             // ─── Build line-level data ───────────────────────────────────
             $lineData = $this->buildLineData($data, $cashier);
@@ -178,7 +183,16 @@ class SaleService
                 'total_amount'   => $totalAmount,
             ]);
 
-            return $sale->load(['items', 'payments', 'customer', 'cashier']);
+            $loaded = $sale->load(['items', 'payments', 'customer', 'cashier']);
+
+            $this->webhooks->dispatch('sale.completed', [
+                'event'          => 'sale.completed',
+                'receipt_number' => $sale->receipt_number,
+                'total_amount'   => $sale->total_amount,
+                'cashier'        => $cashier->name,
+            ]);
+
+            return $loaded;
         });
     }
 
@@ -259,6 +273,12 @@ class SaleService
                 'status'      => 'void',
                 'voided_by'   => $voidedBy->id,
                 'void_reason' => $reason,
+            ]);
+
+            $this->webhooks->dispatch('sale.voided', [
+                'event'          => 'sale.voided',
+                'receipt_number' => $sale->receipt_number,
+                'void_reason'    => $reason,
             ]);
 
             return $sale->fresh();
@@ -358,6 +378,13 @@ class SaleService
                 'amount'         => $refundSubtotal,
             ]);
 
+            $this->webhooks->dispatch('sale.refunded', [
+                'event'          => 'sale.refunded',
+                'receipt_number' => $refundSale->receipt_number,
+                'original_receipt' => $sale->receipt_number,
+                'amount'         => $refundSubtotal,
+            ]);
+
             return $refundSale->load(['items', 'payments']);
         });
     }
@@ -394,23 +421,12 @@ class SaleService
         ];
     }
 
-    private function generateReceiptNumber(string $prefix = ''): string
+    private function generateReceiptNumber(string $suffix = ''): string
     {
         $configPrefix = Setting::get('receipt_prefix', 'OR');
-        $finalPrefix  = $prefix ? "{$configPrefix}-{$prefix}" : $configPrefix;
-        $date         = now()->format('Ymd');
-        $key          = "receipt_counter_{$date}";
+        $tenantId     = $this->tenantContext->currentOrFail()->id;
 
-        return DB::transaction(function () use ($finalPrefix, $date, $key) {
-            $setting = Setting::lockForUpdate()->firstOrCreate(
-                ['key' => $key],
-                ['value' => '0', 'group' => 'system', 'label' => null]
-            );
-            $next = (int) $setting->value + 1;
-            $setting->update(['value' => (string) $next]);
-
-            return sprintf('%s-%s-%05d', $finalPrefix, $date, $next);
-        });
+        return $this->sequences->nextReceipt($tenantId, $configPrefix, $suffix);
     }
 
     private function redeemLoyaltyPoints(Customer $customer, Sale $sale, int $points): void

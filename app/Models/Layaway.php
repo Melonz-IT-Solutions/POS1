@@ -2,14 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Layaway extends Model
 {
+    use BelongsToTenant;
+
     protected $fillable = [
-        'layaway_number', 'customer_id', 'total_amount', 'deposit_paid',
+        'tenant_id', 'layaway_number', 'customer_id', 'total_amount', 'deposit_paid',
         'balance', 'due_date', 'status', 'notes', 'created_by',
         'completed_at', 'cancelled_at',
     ];

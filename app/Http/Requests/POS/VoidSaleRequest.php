@@ -14,7 +14,8 @@ class VoidSaleRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'reason' => ['required', 'string', 'min:5', 'max:500'],
+            'reason'      => ['required', 'string', 'min:5', 'max:500'],
+            'manager_pin' => ['nullable', 'string', 'digits:6'],
         ];
     }
 }

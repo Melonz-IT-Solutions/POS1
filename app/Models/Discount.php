@@ -3,16 +3,17 @@
 namespace App\Models;
 
 use App\Enums\DiscountType;
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Discount extends Model
 {
-    use SoftDeletes;
+    use BelongsToTenant, SoftDeletes;
 
     protected $fillable = [
-        'name', 'code', 'type', 'value', 'min_purchase',
+        'tenant_id', 'name', 'code', 'type', 'value', 'min_purchase',
         'start_at', 'end_at', 'is_active', 'scope',
     ];
 

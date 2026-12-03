@@ -162,87 +162,6 @@ reorderForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => 
 reorder.form = reorderForm
 
 /**
-* @see \App\Http\Controllers\Admin\InventoryController::valuation
-* @see app/Http/Controllers/Admin/InventoryController.php:114
-* @route '/admin/inventory/valuation'
-*/
-export const valuation = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: valuation.url(options),
-    method: 'get',
-})
-
-valuation.definition = {
-    methods: ["get","head"],
-    url: '/admin/inventory/valuation',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Http\Controllers\Admin\InventoryController::valuation
-* @see app/Http/Controllers/Admin/InventoryController.php:114
-* @route '/admin/inventory/valuation'
-*/
-valuation.url = (options?: RouteQueryOptions) => {
-    return valuation.definition.url + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\Admin\InventoryController::valuation
-* @see app/Http/Controllers/Admin/InventoryController.php:114
-* @route '/admin/inventory/valuation'
-*/
-valuation.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: valuation.url(options),
-    method: 'get',
-})
-
-/**
-* @see \App\Http\Controllers\Admin\InventoryController::valuation
-* @see app/Http/Controllers/Admin/InventoryController.php:114
-* @route '/admin/inventory/valuation'
-*/
-valuation.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: valuation.url(options),
-    method: 'head',
-})
-
-/**
-* @see \App\Http\Controllers\Admin\InventoryController::valuation
-* @see app/Http/Controllers/Admin/InventoryController.php:114
-* @route '/admin/inventory/valuation'
-*/
-const valuationForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: valuation.url(options),
-    method: 'get',
-})
-
-/**
-* @see \App\Http\Controllers\Admin\InventoryController::valuation
-* @see app/Http/Controllers/Admin/InventoryController.php:114
-* @route '/admin/inventory/valuation'
-*/
-valuationForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: valuation.url(options),
-    method: 'get',
-})
-
-/**
-* @see \App\Http\Controllers\Admin\InventoryController::valuation
-* @see app/Http/Controllers/Admin/InventoryController.php:114
-* @route '/admin/inventory/valuation'
-*/
-valuationForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: valuation.url({
-        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-            _method: 'HEAD',
-            ...(options?.query ?? options?.mergeQuery ?? {}),
-        }
-    }),
-    method: 'get',
-})
-
-valuation.form = valuationForm
-
-/**
 * @see \App\Http\Controllers\Admin\InventoryController::allMovements
 * @see app/Http/Controllers/Admin/InventoryController.php:290
 * @route '/admin/inventory/movements/all'
@@ -546,7 +465,7 @@ applyPhysicalCount.form = applyPhysicalCountForm
 * @see app/Http/Controllers/Admin/InventoryController.php:61
 * @route '/admin/inventory/{product}/adjust'
 */
-export const adjust = (args: { product: string | number | { id: string | number } } | [product: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const adjust = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: adjust.url(args, options),
     method: 'post',
 })
@@ -561,7 +480,7 @@ adjust.definition = {
 * @see app/Http/Controllers/Admin/InventoryController.php:61
 * @route '/admin/inventory/{product}/adjust'
 */
-adjust.url = (args: { product: string | number | { id: string | number } } | [product: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+adjust.url = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { product: args }
     }
@@ -594,7 +513,7 @@ adjust.url = (args: { product: string | number | { id: string | number } } | [pr
 * @see app/Http/Controllers/Admin/InventoryController.php:61
 * @route '/admin/inventory/{product}/adjust'
 */
-adjust.post = (args: { product: string | number | { id: string | number } } | [product: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+adjust.post = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: adjust.url(args, options),
     method: 'post',
 })
@@ -604,7 +523,7 @@ adjust.post = (args: { product: string | number | { id: string | number } } | [p
 * @see app/Http/Controllers/Admin/InventoryController.php:61
 * @route '/admin/inventory/{product}/adjust'
 */
-const adjustForm = (args: { product: string | number | { id: string | number } } | [product: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const adjustForm = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: adjust.url(args, options),
     method: 'post',
 })
@@ -614,7 +533,7 @@ const adjustForm = (args: { product: string | number | { id: string | number } }
 * @see app/Http/Controllers/Admin/InventoryController.php:61
 * @route '/admin/inventory/{product}/adjust'
 */
-adjustForm.post = (args: { product: string | number | { id: string | number } } | [product: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+adjustForm.post = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: adjust.url(args, options),
     method: 'post',
 })
@@ -626,7 +545,7 @@ adjust.form = adjustForm
 * @see app/Http/Controllers/Admin/InventoryController.php:75
 * @route '/admin/inventory/{product}/movements'
 */
-export const movements = (args: { product: string | number | { id: string | number } } | [product: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const movements = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: movements.url(args, options),
     method: 'get',
 })
@@ -641,7 +560,7 @@ movements.definition = {
 * @see app/Http/Controllers/Admin/InventoryController.php:75
 * @route '/admin/inventory/{product}/movements'
 */
-movements.url = (args: { product: string | number | { id: string | number } } | [product: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+movements.url = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { product: args }
     }
@@ -674,7 +593,7 @@ movements.url = (args: { product: string | number | { id: string | number } } | 
 * @see app/Http/Controllers/Admin/InventoryController.php:75
 * @route '/admin/inventory/{product}/movements'
 */
-movements.get = (args: { product: string | number | { id: string | number } } | [product: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+movements.get = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: movements.url(args, options),
     method: 'get',
 })
@@ -684,7 +603,7 @@ movements.get = (args: { product: string | number | { id: string | number } } | 
 * @see app/Http/Controllers/Admin/InventoryController.php:75
 * @route '/admin/inventory/{product}/movements'
 */
-movements.head = (args: { product: string | number | { id: string | number } } | [product: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+movements.head = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: movements.url(args, options),
     method: 'head',
 })
@@ -694,7 +613,7 @@ movements.head = (args: { product: string | number | { id: string | number } } |
 * @see app/Http/Controllers/Admin/InventoryController.php:75
 * @route '/admin/inventory/{product}/movements'
 */
-const movementsForm = (args: { product: string | number | { id: string | number } } | [product: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const movementsForm = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: movements.url(args, options),
     method: 'get',
 })
@@ -704,7 +623,7 @@ const movementsForm = (args: { product: string | number | { id: string | number 
 * @see app/Http/Controllers/Admin/InventoryController.php:75
 * @route '/admin/inventory/{product}/movements'
 */
-movementsForm.get = (args: { product: string | number | { id: string | number } } | [product: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+movementsForm.get = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: movements.url(args, options),
     method: 'get',
 })
@@ -714,7 +633,7 @@ movementsForm.get = (args: { product: string | number | { id: string | number } 
 * @see app/Http/Controllers/Admin/InventoryController.php:75
 * @route '/admin/inventory/{product}/movements'
 */
-movementsForm.head = (args: { product: string | number | { id: string | number } } | [product: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+movementsForm.head = (args: { product: number | { id: number } } | [product: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: movements.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
@@ -726,6 +645,87 @@ movementsForm.head = (args: { product: string | number | { id: string | number }
 
 movements.form = movementsForm
 
-const InventoryController = { index, reorder, valuation, allMovements, exportMethod, physicalCount, applyPhysicalCount, adjust, movements, export: exportMethod }
+/**
+* @see \App\Http\Controllers\Admin\InventoryController::valuation
+* @see app/Http/Controllers/Admin/InventoryController.php:114
+* @route '/admin/inventory/valuation'
+*/
+export const valuation = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: valuation.url(options),
+    method: 'get',
+})
+
+valuation.definition = {
+    methods: ["get","head"],
+    url: '/admin/inventory/valuation',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Admin\InventoryController::valuation
+* @see app/Http/Controllers/Admin/InventoryController.php:114
+* @route '/admin/inventory/valuation'
+*/
+valuation.url = (options?: RouteQueryOptions) => {
+    return valuation.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Admin\InventoryController::valuation
+* @see app/Http/Controllers/Admin/InventoryController.php:114
+* @route '/admin/inventory/valuation'
+*/
+valuation.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: valuation.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\Admin\InventoryController::valuation
+* @see app/Http/Controllers/Admin/InventoryController.php:114
+* @route '/admin/inventory/valuation'
+*/
+valuation.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: valuation.url(options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\Admin\InventoryController::valuation
+* @see app/Http/Controllers/Admin/InventoryController.php:114
+* @route '/admin/inventory/valuation'
+*/
+const valuationForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: valuation.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\Admin\InventoryController::valuation
+* @see app/Http/Controllers/Admin/InventoryController.php:114
+* @route '/admin/inventory/valuation'
+*/
+valuationForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: valuation.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\Admin\InventoryController::valuation
+* @see app/Http/Controllers/Admin/InventoryController.php:114
+* @route '/admin/inventory/valuation'
+*/
+valuationForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: valuation.url({
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'HEAD',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'get',
+})
+
+valuation.form = valuationForm
+
+const InventoryController = { index, reorder, allMovements, exportMethod, physicalCount, applyPhysicalCount, adjust, movements, valuation, export: exportMethod }
 
 export default InventoryController

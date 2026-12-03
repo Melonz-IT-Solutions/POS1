@@ -2,7 +2,14 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\Announcement;
+use App\Models\Setting;
+use App\Models\Subscription;
+use App\Services\EntitlementService;
+use App\Services\TenantContext;
+use App\Services\UsageService;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Storage;
 use Inertia\Middleware;
 
 class HandleInertiaRequests extends Middleware
@@ -44,7 +51,7 @@ class HandleInertiaRequests extends Middleware
         }
 
         $alerts = ['low_stock' => 0, 'draft_pos' => 0];
-        if ($user = $request->user()) {
+        if (($user = $request->user()) && ! $user->is_super_admin) {
             $alerts['low_stock'] = \App\Models\Product::active()
                 ->where(function ($q) {
                     $q->lowStock()->orWhere('stock_quantity', 0);
@@ -56,15 +63,68 @@ class HandleInertiaRequests extends Middleware
             }
         }
 
+        $tenant   = app(TenantContext::class)->current();
+        $features = $tenant
+            ? app(EntitlementService::class)->featureFlags($tenant)
+            : [];
+
+        $subStatus = $tenant
+            ? Subscription::allTenants()
+                ->where('tenant_id', $tenant->id)
+                ->latest()
+                ->value('status')
+            : null;
+
         return [
             ...parent::share($request),
-            'name' => config('app.name'),
+            'name'    => config('app.name'),
+            'app_env' => app()->environment(),
+            'app_url' => config('app.url'),
             'auth' => [
-                'user' => $request->user(),
+                'user'           => $request->user(),
+                'is_super_admin' => (bool) $request->user()?->is_super_admin,
             ],
-            'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
-            'flash'        => ['toast' => $flashToast],
-            'alerts'       => $alerts,
+            'tenant' => $tenant ? [
+                'id'                       => $tenant->id,
+                'name'                     => $tenant->name,
+                'slug'                     => $tenant->slug,
+                'status'                   => $tenant->status,
+                'plan'                     => $tenant->plan?->code,
+                'on_trial'                 => $tenant->isOnTrial(),
+                'trial_days_left'          => $tenant->trialDaysLeft(),
+                'subscription_status'      => $subStatus,
+                'onboarding_dismissed'     => $tenant->onboardingDismissed(),
+            ] : null,
+            'features' => $features,
+            'sidebarOpen'   => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
+            'flash'         => ['toast' => $flashToast],
+            'alerts'        => $alerts,
+            'impersonating' => $request->session()->has('impersonating') ? [
+                'original_name' => $request->session()->get('impersonating.original_name'),
+                'tenant_name'   => $request->session()->get('impersonating.tenant_name'),
+                'expires_at'    => $request->session()->get('impersonating.expires_at'),
+            ] : null,
+            'announcements' => $request->user()
+                ? Announcement::active()->get(['id', 'title', 'body', 'type'])->toArray()
+                : [],
+            'usage_warnings' => $tenant && $request->user()
+                ? app(UsageService::class)->warnings($tenant)
+                : [],
+            'receipt_logo_url' => $tenant && $request->user()
+                ? (function () {
+                    $path = Setting::get('receipt_logo_path');
+                    return $path ? Storage::disk('public')->url($path) : null;
+                })()
+                : null,
+            'void_requires_manager_pin' => $tenant && $request->user()
+                ? (bool) Setting::get('void_requires_manager_pin', false)
+                : false,
+            'cashier_pin_lock' => $tenant && $request->user()
+                ? [
+                    'enabled' => (bool) Setting::get('cashier_pin_lock_enabled', false),
+                    'timeout' => (int) (Setting::get('cashier_pin_lock_timeout', 5) ?: 5),
+                ]
+                : ['enabled' => false, 'timeout' => 5],
         ];
     }
 }

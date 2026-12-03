@@ -5,7 +5,9 @@ namespace App\Http\Controllers\POS;
 use App\Http\Controllers\Controller;
 use App\Jobs\NotifyTelegramShiftClosed;
 use App\Jobs\NotifyTelegramShiftOpened;
+use App\Jobs\SendShiftClosedReport;
 use App\Services\ShiftService;
+use App\Services\TenantContext;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
@@ -31,7 +33,7 @@ class ShiftController extends Controller
 
         $shift = $this->shiftService->open($request->user(), $validated['opening_float']);
 
-        NotifyTelegramShiftOpened::dispatch($shift);
+        NotifyTelegramShiftOpened::dispatch($shift, app(TenantContext::class)->currentOrFail()->id);
 
         return response()->json([
             'message' => 'Shift opened.',
@@ -58,7 +60,10 @@ class ShiftController extends Controller
             notes:        $validated['notes'] ?? null,
         );
 
-        NotifyTelegramShiftClosed::dispatch($shift);
+        $tenantId = app(TenantContext::class)->currentOrFail()->id;
+
+        NotifyTelegramShiftClosed::dispatch($shift, $tenantId);
+        SendShiftClosedReport::dispatch($shift, $tenantId);
 
         return response()->json([
             'message' => 'Shift closed.',

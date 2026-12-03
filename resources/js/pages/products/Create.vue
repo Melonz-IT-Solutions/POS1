@@ -7,6 +7,7 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Checkbox } from '@/components/ui/checkbox';
+import { PlusCircle } from "@lucide/vue"
 import {
     Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from '@/components/ui/select';
@@ -94,7 +95,7 @@ function submit() {
     ]">
         <div class="max-w-2xl p-6 space-y-6">
             <div>
-                <h1 class="text-2xl font-bold">New Product</h1>
+                <h1 class="text-2xl font-bold">{{ categories }}</h1>
                 <p class="text-muted-foreground text-sm">Add a product to the catalog</p>
             </div>
 
@@ -120,6 +121,7 @@ function submit() {
                                     <SelectItem v-for="cat in categories" :key="cat.id" :value="String(cat.id)">
                                         {{ cat.name }}
                                     </SelectItem>
+                                    <!-- <span class="flex items-center gap-2 p-1 text-xs"><PlusCircle class="size-4 opacity-50" />Add Custom Category</span> -->
                                 </SelectContent>
                             </Select>
                             <InputError :message="form.errors.category_id" />

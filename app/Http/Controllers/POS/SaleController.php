@@ -9,6 +9,7 @@ use App\Enums\VatType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\POS\StoreSaleRequest;
 use App\Jobs\NotifyTelegramSale;
+use App\Services\TenantContext;
 use App\Http\Requests\POS\VoidSaleRequest;
 use App\Http\Requests\POS\RefundSaleRequest;
 use App\Mail\SaleReceipt;
@@ -154,7 +155,7 @@ class SaleController extends Controller
 
         $sale = $this->saleService->createFromCart($data, $request->user());
 
-        NotifyTelegramSale::dispatch($sale);
+        NotifyTelegramSale::dispatch($sale, app(TenantContext::class)->currentOrFail()->id);
 
         return response()->json([
             'message' => 'Sale completed successfully.',
@@ -220,6 +221,31 @@ class SaleController extends Controller
     public function void(VoidSaleRequest $request, Sale $sale): JsonResponse
     {
         $this->authorize('void', $sale);
+
+        // If void_requires_manager_pin is enabled, verify the submitted PIN
+        // against any active Manager or Administrator in this tenant.
+        if (Setting::get('void_requires_manager_pin', false)) {
+            $pin = $request->validated('manager_pin');
+
+            if (! $pin) {
+                return response()->json([
+                    'message' => 'A manager PIN is required to void this sale.',
+                    'errors'  => ['manager_pin' => ['Manager PIN is required.']],
+                ], 422);
+            }
+
+            $authorized = User::role(['Manager', 'Administrator'])
+                ->where('status', 'active')
+                ->get()
+                ->first(fn (User $u) => $u->verifyPin($pin));
+
+            if (! $authorized) {
+                return response()->json([
+                    'message' => 'Invalid manager PIN.',
+                    'errors'  => ['manager_pin' => ['Invalid manager PIN.']],
+                ], 422);
+            }
+        }
 
         $sale = $this->saleService->void(
             sale:     $sale,

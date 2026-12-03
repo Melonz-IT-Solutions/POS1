@@ -7,6 +7,8 @@ use App\Models\Product;
 use App\Models\PurchaseOrder;
 use App\Models\Sale;
 use App\Models\SaleItem;
+use App\Services\OnboardingService;
+use App\Services\TenantContext;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Inertia\Response;
@@ -114,6 +116,13 @@ class DashboardController extends Controller
             ->limit(5)
             ->get(['id', 'po_number', 'status', 'supplier_id', 'expected_date', 'subtotal']);
 
+        // Onboarding checklist — only for admins/managers on tenants that haven't dismissed it.
+        $tenant     = app(TenantContext::class)->current();
+        $onboarding = null;
+        if ($tenant && ! $tenant->onboardingDismissed() && $request->user()->hasAnyRole(['Administrator', 'Manager'])) {
+            $onboarding = app(OnboardingService::class)->progress($tenant);
+        }
+
         return Inertia::render('Dashboard', [
             'today'          => $today,
             'yesterday'      => $yesterday,
@@ -123,6 +132,7 @@ class DashboardController extends Controller
             'recentSales'    => $recentSales,
             'topProducts'    => $topProducts,
             'pendingPOs'     => $pendingPOs,
+            'onboarding'     => $onboarding,
         ]);
     }
 

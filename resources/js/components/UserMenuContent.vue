@@ -1,6 +1,7 @@
 <script setup lang="ts">
-import { Link, router } from '@inertiajs/vue3';
+import { Link, router, usePage } from '@inertiajs/vue3';
 import { LogOut, Settings } from '@lucide/vue';
+import { computed } from 'vue';
 import {
     DropdownMenuGroup,
     DropdownMenuItem,
@@ -10,6 +11,7 @@ import {
 import UserInfo from '@/components/UserInfo.vue';
 import { logout } from '@/routes';
 import { edit } from '@/routes/profile';
+import superAdmin from '@/routes/super-admin';
 import type { User } from '@/types';
 
 type Props = {
@@ -21,6 +23,11 @@ const handleLogout = () => {
 };
 
 defineProps<Props>();
+
+const page = usePage();
+const profileHref = computed(() =>
+    page.props.auth.is_super_admin ? superAdmin.profile.edit.url() : edit()
+);
 </script>
 
 <template>
@@ -32,7 +39,7 @@ defineProps<Props>();
     <DropdownMenuSeparator />
     <DropdownMenuGroup>
         <DropdownMenuItem :as-child="true">
-            <Link class="block w-full cursor-pointer" :href="edit()" prefetch>
+            <Link class="block w-full cursor-pointer" :href="profileHref" prefetch>
                 <Settings class="mr-2 h-4 w-4" />
                 Settings
             </Link>

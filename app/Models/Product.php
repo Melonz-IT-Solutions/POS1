@@ -3,6 +3,9 @@
 namespace App\Models;
 
 use App\Enums\VatType;
+use Illuminate\Database\Eloquent\Casts\Attribute;
+use Illuminate\Support\Facades\Storage;
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
@@ -12,10 +15,12 @@ use Illuminate\Support\Str;
 
 class Product extends Model
 {
-    use SoftDeletes;
+    use BelongsToTenant, SoftDeletes;
+
+    protected $appends = ['image_url'];
 
     protected $fillable = [
-        'category_id', 'name', 'description', 'sku', 'barcode',
+        'tenant_id', 'category_id', 'name', 'description', 'sku', 'barcode',
         'unit_of_measure', 'cost_price', 'selling_price', 'vat_type',
         'stock_quantity', 'minimum_stock', 'is_active', 'is_bundle', 'image_path',
     ];
@@ -82,6 +87,15 @@ class Product extends Model
     public function bundleItems(): HasMany
     {
         return $this->hasMany(ProductBundleItem::class, 'bundle_id');
+    }
+
+    protected function imageUrl(): Attribute
+    {
+        return Attribute::make(
+            get: fn () => $this->image_path
+                ? Storage::disk('public')->url($this->image_path)
+                : null,
+        );
     }
 
     public function scopeActive($query)

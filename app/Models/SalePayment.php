@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class SalePayment extends Model
 {
-    protected $fillable = ['sale_id', 'payment_method', 'amount', 'reference_number'];
+    use BelongsToTenant;
+
+    protected $fillable = ['tenant_id', 'sale_id', 'payment_method', 'amount', 'reference_number'];
 
     protected function casts(): array
     {

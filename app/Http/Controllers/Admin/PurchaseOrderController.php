@@ -16,6 +16,8 @@ use App\Models\PurchaseReceiptItem;
 use App\Models\StockMovement;
 use App\Models\Setting;
 use App\Models\Supplier;
+use App\Services\TenantContext;
+use App\Services\TenantSequenceService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
@@ -355,16 +357,8 @@ class PurchaseOrderController extends Controller
 
     private function generatePoNumber(): string
     {
-        $prefix = 'PO';
-        $date   = now()->format('Ymd');
+        $tenantId = app(TenantContext::class)->currentOrFail()->id;
 
-        $latest = PurchaseOrder::withTrashed()
-            ->where('po_number', 'like', "{$prefix}-{$date}-%")
-            ->orderByDesc('po_number')
-            ->value('po_number');
-
-        $seq = $latest ? ((int) substr($latest, -4)) + 1 : 1;
-
-        return "{$prefix}-{$date}-" . str_pad($seq, 4, '0', STR_PAD_LEFT);
+        return app(TenantSequenceService::class)->nextPo($tenantId);
     }
 }

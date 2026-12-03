@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\SaleStatus;
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -10,10 +11,10 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Sale extends Model
 {
-    use SoftDeletes;
+    use BelongsToTenant, SoftDeletes;
 
     protected $fillable = [
-        'receipt_number', 'customer_id', 'cashier_id', 'shift_id', 'status',
+        'tenant_id', 'receipt_number', 'customer_id', 'cashier_id', 'shift_id', 'status',
         'subtotal', 'discount_type', 'discount_value', 'discount_amount',
         'vatable_sales', 'vat_exempt_sales', 'zero_rated_sales', 'vat_amount',
         'total_amount', 'amount_tendered', 'change_amount', 'notes',

@@ -2,12 +2,15 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Cache;
 
 class Setting extends Model
 {
-    protected $fillable = ['key', 'group', 'label', 'value'];
+    use BelongsToTenant;
+
+    protected $fillable = ['tenant_id', 'key', 'group', 'label', 'value'];
 
     public static function get(string $key, mixed $default = null): mixed
     {

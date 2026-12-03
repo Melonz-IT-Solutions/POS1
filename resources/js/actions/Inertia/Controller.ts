@@ -2,74 +2,74 @@ import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFo
 /**
 * @see \Inertia\Controller::__invoke
 * @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
-* @route '/'
+* @route '/subdomain-not-found'
 */
-const Controller980bb49ee7ae63891f1d891d2fbcf1c9 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: Controller980bb49ee7ae63891f1d891d2fbcf1c9.url(options),
+const Controller1647e7c9c66171fdd13423cc2e0eca89 = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: Controller1647e7c9c66171fdd13423cc2e0eca89.url(options),
     method: 'get',
 })
 
-Controller980bb49ee7ae63891f1d891d2fbcf1c9.definition = {
+Controller1647e7c9c66171fdd13423cc2e0eca89.definition = {
     methods: ["get","head"],
-    url: '/',
+    url: '/subdomain-not-found',
 } satisfies RouteDefinition<["get","head"]>
 
 /**
 * @see \Inertia\Controller::__invoke
 * @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
-* @route '/'
+* @route '/subdomain-not-found'
 */
-Controller980bb49ee7ae63891f1d891d2fbcf1c9.url = (options?: RouteQueryOptions) => {
-    return Controller980bb49ee7ae63891f1d891d2fbcf1c9.definition.url + queryParams(options)
+Controller1647e7c9c66171fdd13423cc2e0eca89.url = (options?: RouteQueryOptions) => {
+    return Controller1647e7c9c66171fdd13423cc2e0eca89.definition.url + queryParams(options)
 }
 
 /**
 * @see \Inertia\Controller::__invoke
 * @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
-* @route '/'
+* @route '/subdomain-not-found'
 */
-Controller980bb49ee7ae63891f1d891d2fbcf1c9.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: Controller980bb49ee7ae63891f1d891d2fbcf1c9.url(options),
+Controller1647e7c9c66171fdd13423cc2e0eca89.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: Controller1647e7c9c66171fdd13423cc2e0eca89.url(options),
     method: 'get',
 })
 
 /**
 * @see \Inertia\Controller::__invoke
 * @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
-* @route '/'
+* @route '/subdomain-not-found'
 */
-Controller980bb49ee7ae63891f1d891d2fbcf1c9.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: Controller980bb49ee7ae63891f1d891d2fbcf1c9.url(options),
+Controller1647e7c9c66171fdd13423cc2e0eca89.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: Controller1647e7c9c66171fdd13423cc2e0eca89.url(options),
     method: 'head',
 })
 
 /**
 * @see \Inertia\Controller::__invoke
 * @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
-* @route '/'
+* @route '/subdomain-not-found'
 */
-const Controller980bb49ee7ae63891f1d891d2fbcf1c9Form = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: Controller980bb49ee7ae63891f1d891d2fbcf1c9.url(options),
+const Controller1647e7c9c66171fdd13423cc2e0eca89Form = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: Controller1647e7c9c66171fdd13423cc2e0eca89.url(options),
     method: 'get',
 })
 
 /**
 * @see \Inertia\Controller::__invoke
 * @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
-* @route '/'
+* @route '/subdomain-not-found'
 */
-Controller980bb49ee7ae63891f1d891d2fbcf1c9Form.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: Controller980bb49ee7ae63891f1d891d2fbcf1c9.url(options),
+Controller1647e7c9c66171fdd13423cc2e0eca89Form.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: Controller1647e7c9c66171fdd13423cc2e0eca89.url(options),
     method: 'get',
 })
 
 /**
 * @see \Inertia\Controller::__invoke
 * @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
-* @route '/'
+* @route '/subdomain-not-found'
 */
-Controller980bb49ee7ae63891f1d891d2fbcf1c9Form.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: Controller980bb49ee7ae63891f1d891d2fbcf1c9.url({
+Controller1647e7c9c66171fdd13423cc2e0eca89Form.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: Controller1647e7c9c66171fdd13423cc2e0eca89.url({
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
             ...(options?.query ?? options?.mergeQuery ?? {}),
@@ -78,7 +78,7 @@ Controller980bb49ee7ae63891f1d891d2fbcf1c9Form.head = (options?: RouteQueryOptio
     method: 'get',
 })
 
-Controller980bb49ee7ae63891f1d891d2fbcf1c9.form = Controller980bb49ee7ae63891f1d891d2fbcf1c9Form
+Controller1647e7c9c66171fdd13423cc2e0eca89.form = Controller1647e7c9c66171fdd13423cc2e0eca89Form
 /**
 * @see \Inertia\Controller::__invoke
 * @see vendor/inertiajs/inertia-laravel/src/Controller.php:13
@@ -167,7 +167,7 @@ Controllere19ee86e9cf603ce1a59a1ec5d21dec5.form = Controllere19ee86e9cf603ce1a59
 * generated `routes/` directory.
 */
 const Controller = {
-    '/': Controller980bb49ee7ae63891f1d891d2fbcf1c9,
+    '/subdomain-not-found': Controller1647e7c9c66171fdd13423cc2e0eca89,
     '/settings/appearance': Controllere19ee86e9cf603ce1a59a1ec5d21dec5,
 }
 

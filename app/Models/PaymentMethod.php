@@ -3,12 +3,15 @@
 namespace App\Models;
 
 use App\Enums\PaymentMethodType;
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 
 class PaymentMethod extends Model
 {
+    use BelongsToTenant;
+
     protected $fillable = [
-        'name', 'code', 'type', 'requires_reference', 'is_active', 'sort_order',
+        'tenant_id', 'name', 'code', 'type', 'requires_reference', 'is_active', 'sort_order',
     ];
 
     protected function casts(): array

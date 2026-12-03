@@ -1,87 +1,6 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition, applyUrlDefaults } from './../../../wayfinder'
 import importMethod7367d2 from './import'
 /**
-* @see \App\Http\Controllers\Admin\CustomerImportController::importMethod
-* @see app/Http/Controllers/Admin/CustomerImportController.php:16
-* @route '/admin/customers/import'
-*/
-export const importMethod = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: importMethod.url(options),
-    method: 'get',
-})
-
-importMethod.definition = {
-    methods: ["get","head"],
-    url: '/admin/customers/import',
-} satisfies RouteDefinition<["get","head"]>
-
-/**
-* @see \App\Http\Controllers\Admin\CustomerImportController::importMethod
-* @see app/Http/Controllers/Admin/CustomerImportController.php:16
-* @route '/admin/customers/import'
-*/
-importMethod.url = (options?: RouteQueryOptions) => {
-    return importMethod.definition.url + queryParams(options)
-}
-
-/**
-* @see \App\Http\Controllers\Admin\CustomerImportController::importMethod
-* @see app/Http/Controllers/Admin/CustomerImportController.php:16
-* @route '/admin/customers/import'
-*/
-importMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
-    url: importMethod.url(options),
-    method: 'get',
-})
-
-/**
-* @see \App\Http\Controllers\Admin\CustomerImportController::importMethod
-* @see app/Http/Controllers/Admin/CustomerImportController.php:16
-* @route '/admin/customers/import'
-*/
-importMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
-    url: importMethod.url(options),
-    method: 'head',
-})
-
-/**
-* @see \App\Http\Controllers\Admin\CustomerImportController::importMethod
-* @see app/Http/Controllers/Admin/CustomerImportController.php:16
-* @route '/admin/customers/import'
-*/
-const importMethodForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: importMethod.url(options),
-    method: 'get',
-})
-
-/**
-* @see \App\Http\Controllers\Admin\CustomerImportController::importMethod
-* @see app/Http/Controllers/Admin/CustomerImportController.php:16
-* @route '/admin/customers/import'
-*/
-importMethodForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: importMethod.url(options),
-    method: 'get',
-})
-
-/**
-* @see \App\Http\Controllers\Admin\CustomerImportController::importMethod
-* @see app/Http/Controllers/Admin/CustomerImportController.php:16
-* @route '/admin/customers/import'
-*/
-importMethodForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
-    action: importMethod.url({
-        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
-            _method: 'HEAD',
-            ...(options?.query ?? options?.mergeQuery ?? {}),
-        }
-    }),
-    method: 'get',
-})
-
-importMethod.form = importMethodForm
-
-/**
 * @see \App\Http\Controllers\Admin\CustomerController::index
 * @see app/Http/Controllers/Admin/CustomerController.php:17
 * @route '/admin/customers'
@@ -304,7 +223,7 @@ store.form = storeForm
 * @see app/Http/Controllers/Admin/CustomerController.php:57
 * @route '/admin/customers/{customer}'
 */
-export const show = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const show = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -319,7 +238,7 @@ show.definition = {
 * @see app/Http/Controllers/Admin/CustomerController.php:57
 * @route '/admin/customers/{customer}'
 */
-show.url = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+show.url = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { customer: args }
     }
@@ -352,7 +271,7 @@ show.url = (args: { customer: string | number | { id: string | number } } | [cus
 * @see app/Http/Controllers/Admin/CustomerController.php:57
 * @route '/admin/customers/{customer}'
 */
-show.get = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+show.get = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -362,7 +281,7 @@ show.get = (args: { customer: string | number | { id: string | number } } | [cus
 * @see app/Http/Controllers/Admin/CustomerController.php:57
 * @route '/admin/customers/{customer}'
 */
-show.head = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+show.head = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
     method: 'head',
 })
@@ -372,7 +291,7 @@ show.head = (args: { customer: string | number | { id: string | number } } | [cu
 * @see app/Http/Controllers/Admin/CustomerController.php:57
 * @route '/admin/customers/{customer}'
 */
-const showForm = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const showForm = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
 })
@@ -382,7 +301,7 @@ const showForm = (args: { customer: string | number | { id: string | number } } 
 * @see app/Http/Controllers/Admin/CustomerController.php:57
 * @route '/admin/customers/{customer}'
 */
-showForm.get = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+showForm.get = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
 })
@@ -392,7 +311,7 @@ showForm.get = (args: { customer: string | number | { id: string | number } } | 
 * @see app/Http/Controllers/Admin/CustomerController.php:57
 * @route '/admin/customers/{customer}'
 */
-showForm.head = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+showForm.head = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
@@ -409,7 +328,7 @@ show.form = showForm
 * @see app/Http/Controllers/Admin/CustomerController.php:83
 * @route '/admin/customers/{customer}/edit'
 */
-export const edit = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const edit = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
@@ -424,7 +343,7 @@ edit.definition = {
 * @see app/Http/Controllers/Admin/CustomerController.php:83
 * @route '/admin/customers/{customer}/edit'
 */
-edit.url = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+edit.url = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { customer: args }
     }
@@ -457,7 +376,7 @@ edit.url = (args: { customer: string | number | { id: string | number } } | [cus
 * @see app/Http/Controllers/Admin/CustomerController.php:83
 * @route '/admin/customers/{customer}/edit'
 */
-edit.get = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+edit.get = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: edit.url(args, options),
     method: 'get',
 })
@@ -467,7 +386,7 @@ edit.get = (args: { customer: string | number | { id: string | number } } | [cus
 * @see app/Http/Controllers/Admin/CustomerController.php:83
 * @route '/admin/customers/{customer}/edit'
 */
-edit.head = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+edit.head = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: edit.url(args, options),
     method: 'head',
 })
@@ -477,7 +396,7 @@ edit.head = (args: { customer: string | number | { id: string | number } } | [cu
 * @see app/Http/Controllers/Admin/CustomerController.php:83
 * @route '/admin/customers/{customer}/edit'
 */
-const editForm = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const editForm = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: edit.url(args, options),
     method: 'get',
 })
@@ -487,7 +406,7 @@ const editForm = (args: { customer: string | number | { id: string | number } } 
 * @see app/Http/Controllers/Admin/CustomerController.php:83
 * @route '/admin/customers/{customer}/edit'
 */
-editForm.get = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+editForm.get = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: edit.url(args, options),
     method: 'get',
 })
@@ -497,7 +416,7 @@ editForm.get = (args: { customer: string | number | { id: string | number } } | 
 * @see app/Http/Controllers/Admin/CustomerController.php:83
 * @route '/admin/customers/{customer}/edit'
 */
-editForm.head = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+editForm.head = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: edit.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
@@ -514,7 +433,7 @@ edit.form = editForm
 * @see app/Http/Controllers/Admin/CustomerController.php:90
 * @route '/admin/customers/{customer}'
 */
-export const update = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const update = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -529,7 +448,7 @@ update.definition = {
 * @see app/Http/Controllers/Admin/CustomerController.php:90
 * @route '/admin/customers/{customer}'
 */
-update.url = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+update.url = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { customer: args }
     }
@@ -562,7 +481,7 @@ update.url = (args: { customer: string | number | { id: string | number } } | [c
 * @see app/Http/Controllers/Admin/CustomerController.php:90
 * @route '/admin/customers/{customer}'
 */
-update.put = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+update.put = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -572,7 +491,7 @@ update.put = (args: { customer: string | number | { id: string | number } } | [c
 * @see app/Http/Controllers/Admin/CustomerController.php:90
 * @route '/admin/customers/{customer}'
 */
-update.patch = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
+update.patch = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'patch'> => ({
     url: update.url(args, options),
     method: 'patch',
 })
@@ -582,7 +501,7 @@ update.patch = (args: { customer: string | number | { id: string | number } } | 
 * @see app/Http/Controllers/Admin/CustomerController.php:90
 * @route '/admin/customers/{customer}'
 */
-const updateForm = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const updateForm = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PUT',
@@ -597,7 +516,7 @@ const updateForm = (args: { customer: string | number | { id: string | number } 
 * @see app/Http/Controllers/Admin/CustomerController.php:90
 * @route '/admin/customers/{customer}'
 */
-updateForm.put = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+updateForm.put = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PUT',
@@ -612,7 +531,7 @@ updateForm.put = (args: { customer: string | number | { id: string | number } } 
 * @see app/Http/Controllers/Admin/CustomerController.php:90
 * @route '/admin/customers/{customer}'
 */
-updateForm.patch = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+updateForm.patch = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PATCH',
@@ -629,7 +548,7 @@ update.form = updateForm
 * @see app/Http/Controllers/Admin/CustomerController.php:101
 * @route '/admin/customers/{customer}'
 */
-export const destroy = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+export const destroy = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -644,7 +563,7 @@ destroy.definition = {
 * @see app/Http/Controllers/Admin/CustomerController.php:101
 * @route '/admin/customers/{customer}'
 */
-destroy.url = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+destroy.url = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { customer: args }
     }
@@ -677,7 +596,7 @@ destroy.url = (args: { customer: string | number | { id: string | number } } | [
 * @see app/Http/Controllers/Admin/CustomerController.php:101
 * @route '/admin/customers/{customer}'
 */
-destroy.delete = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
+destroy.delete = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'delete'> => ({
     url: destroy.url(args, options),
     method: 'delete',
 })
@@ -687,7 +606,7 @@ destroy.delete = (args: { customer: string | number | { id: string | number } } 
 * @see app/Http/Controllers/Admin/CustomerController.php:101
 * @route '/admin/customers/{customer}'
 */
-const destroyForm = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const destroyForm = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: destroy.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'DELETE',
@@ -702,7 +621,7 @@ const destroyForm = (args: { customer: string | number | { id: string | number }
 * @see app/Http/Controllers/Admin/CustomerController.php:101
 * @route '/admin/customers/{customer}'
 */
-destroyForm.delete = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+destroyForm.delete = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: destroy.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'DELETE',
@@ -789,11 +708,92 @@ restoreForm.post = (args: { id: string | number } | [id: string | number ] | str
 restore.form = restoreForm
 
 /**
+* @see \App\Http\Controllers\Admin\CustomerImportController::importMethod
+* @see app/Http/Controllers/Admin/CustomerImportController.php:16
+* @route '/admin/customers/import'
+*/
+export const importMethod = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: importMethod.url(options),
+    method: 'get',
+})
+
+importMethod.definition = {
+    methods: ["get","head"],
+    url: '/admin/customers/import',
+} satisfies RouteDefinition<["get","head"]>
+
+/**
+* @see \App\Http\Controllers\Admin\CustomerImportController::importMethod
+* @see app/Http/Controllers/Admin/CustomerImportController.php:16
+* @route '/admin/customers/import'
+*/
+importMethod.url = (options?: RouteQueryOptions) => {
+    return importMethod.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Admin\CustomerImportController::importMethod
+* @see app/Http/Controllers/Admin/CustomerImportController.php:16
+* @route '/admin/customers/import'
+*/
+importMethod.get = (options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+    url: importMethod.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\Admin\CustomerImportController::importMethod
+* @see app/Http/Controllers/Admin/CustomerImportController.php:16
+* @route '/admin/customers/import'
+*/
+importMethod.head = (options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+    url: importMethod.url(options),
+    method: 'head',
+})
+
+/**
+* @see \App\Http\Controllers\Admin\CustomerImportController::importMethod
+* @see app/Http/Controllers/Admin/CustomerImportController.php:16
+* @route '/admin/customers/import'
+*/
+const importMethodForm = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: importMethod.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\Admin\CustomerImportController::importMethod
+* @see app/Http/Controllers/Admin/CustomerImportController.php:16
+* @route '/admin/customers/import'
+*/
+importMethodForm.get = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: importMethod.url(options),
+    method: 'get',
+})
+
+/**
+* @see \App\Http\Controllers\Admin\CustomerImportController::importMethod
+* @see app/Http/Controllers/Admin/CustomerImportController.php:16
+* @route '/admin/customers/import'
+*/
+importMethodForm.head = (options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+    action: importMethod.url({
+        [options?.mergeQuery ? 'mergeQuery' : 'query']: {
+            _method: 'HEAD',
+            ...(options?.query ?? options?.mergeQuery ?? {}),
+        }
+    }),
+    method: 'get',
+})
+
+importMethod.form = importMethodForm
+
+/**
 * @see \App\Http\Controllers\Admin\CustomerController::adjustPoints
 * @see app/Http/Controllers/Admin/CustomerController.php:126
 * @route '/admin/customers/{customer}/points'
 */
-export const adjustPoints = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const adjustPoints = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: adjustPoints.url(args, options),
     method: 'post',
 })
@@ -808,7 +808,7 @@ adjustPoints.definition = {
 * @see app/Http/Controllers/Admin/CustomerController.php:126
 * @route '/admin/customers/{customer}/points'
 */
-adjustPoints.url = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+adjustPoints.url = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { customer: args }
     }
@@ -841,7 +841,7 @@ adjustPoints.url = (args: { customer: string | number | { id: string | number } 
 * @see app/Http/Controllers/Admin/CustomerController.php:126
 * @route '/admin/customers/{customer}/points'
 */
-adjustPoints.post = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+adjustPoints.post = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: adjustPoints.url(args, options),
     method: 'post',
 })
@@ -851,7 +851,7 @@ adjustPoints.post = (args: { customer: string | number | { id: string | number }
 * @see app/Http/Controllers/Admin/CustomerController.php:126
 * @route '/admin/customers/{customer}/points'
 */
-const adjustPointsForm = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const adjustPointsForm = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: adjustPoints.url(args, options),
     method: 'post',
 })
@@ -861,7 +861,7 @@ const adjustPointsForm = (args: { customer: string | number | { id: string | num
 * @see app/Http/Controllers/Admin/CustomerController.php:126
 * @route '/admin/customers/{customer}/points'
 */
-adjustPointsForm.post = (args: { customer: string | number | { id: string | number } } | [customer: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+adjustPointsForm.post = (args: { customer: number | { id: number } } | [customer: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: adjustPoints.url(args, options),
     method: 'post',
 })
@@ -869,7 +869,6 @@ adjustPointsForm.post = (args: { customer: string | number | { id: string | numb
 adjustPoints.form = adjustPointsForm
 
 const customers = {
-    import: Object.assign(importMethod, importMethod7367d2),
     index: Object.assign(index, index),
     create: Object.assign(create, create),
     store: Object.assign(store, store),
@@ -878,6 +877,7 @@ const customers = {
     update: Object.assign(update, update),
     destroy: Object.assign(destroy, destroy),
     restore: Object.assign(restore, restore),
+    import: Object.assign(importMethod, importMethod7367d2),
     adjustPoints: Object.assign(adjustPoints, adjustPoints),
 }
 

@@ -3,14 +3,17 @@
 namespace App\Models;
 
 use App\Enums\ShiftStatus;
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Shift extends Model
 {
+    use BelongsToTenant;
+
     protected $fillable = [
-        'cashier_id', 'opened_at', 'closed_at', 'opening_float',
+        'tenant_id', 'cashier_id', 'opened_at', 'closed_at', 'opening_float',
         'closing_cash', 'expected_cash', 'over_short', 'status', 'notes',
     ];
 

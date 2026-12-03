@@ -2,16 +2,17 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Customer extends Model
 {
-    use SoftDeletes;
+    use BelongsToTenant, SoftDeletes;
 
     protected $fillable = [
-        'name', 'phone', 'email', 'address', 'notes',
+        'tenant_id', 'name', 'phone', 'email', 'address', 'notes',
         'discount_rate', 'loyalty_points', 'is_active',
     ];
 

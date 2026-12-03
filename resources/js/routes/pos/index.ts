@@ -1,4 +1,5 @@
 import { queryParams, type RouteQueryOptions, type RouteDefinition, type RouteFormDefinition } from './../../wayfinder'
+import session from './session'
 import products from './products'
 import customers from './customers'
 import shifts from './shifts'
@@ -86,6 +87,7 @@ index.form = indexForm
 
 const pos = {
     index: Object.assign(index, index),
+    session: Object.assign(session, session),
     products: Object.assign(products, products),
     customers: Object.assign(customers, customers),
     shifts: Object.assign(shifts, shifts),

@@ -7,16 +7,21 @@ defineOptions({
 
 type Props = {
     className?: HTMLAttributes['class'];
+    logo?: string;
 };
 
-defineProps<Props>();
+// defineProps<Props>();
+
+withDefaults(defineProps<Props>(), {
+    logo: '/images/POS1-app-icon.png',
+});
 </script>
 
 <template>
     <img
-        src="/images/POS1-app-icon.png"
+        :src="logo"
         alt="Logo"
-        class="h-10 w-10 rounded-md"
+        class="h-12 w-12"
         v-bind="$attrs">
     <!-- <svg
         xmlns="http://www.w3.org/2000/svg"

@@ -141,7 +141,7 @@ store.form = storeForm
 * @see app/Http/Controllers/Admin/PaymentMethodController.php:47
 * @route '/admin/payment-methods/{paymentMethod}'
 */
-export const update = (args: { paymentMethod: string | number | { id: string | number } } | [paymentMethod: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+export const update = (args: { paymentMethod: number | { id: number } } | [paymentMethod: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -156,7 +156,7 @@ update.definition = {
 * @see app/Http/Controllers/Admin/PaymentMethodController.php:47
 * @route '/admin/payment-methods/{paymentMethod}'
 */
-update.url = (args: { paymentMethod: string | number | { id: string | number } } | [paymentMethod: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+update.url = (args: { paymentMethod: number | { id: number } } | [paymentMethod: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { paymentMethod: args }
     }
@@ -189,7 +189,7 @@ update.url = (args: { paymentMethod: string | number | { id: string | number } }
 * @see app/Http/Controllers/Admin/PaymentMethodController.php:47
 * @route '/admin/payment-methods/{paymentMethod}'
 */
-update.put = (args: { paymentMethod: string | number | { id: string | number } } | [paymentMethod: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
+update.put = (args: { paymentMethod: number | { id: number } } | [paymentMethod: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'put'> => ({
     url: update.url(args, options),
     method: 'put',
 })
@@ -199,7 +199,7 @@ update.put = (args: { paymentMethod: string | number | { id: string | number } }
 * @see app/Http/Controllers/Admin/PaymentMethodController.php:47
 * @route '/admin/payment-methods/{paymentMethod}'
 */
-const updateForm = (args: { paymentMethod: string | number | { id: string | number } } | [paymentMethod: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const updateForm = (args: { paymentMethod: number | { id: number } } | [paymentMethod: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PUT',
@@ -214,7 +214,7 @@ const updateForm = (args: { paymentMethod: string | number | { id: string | numb
 * @see app/Http/Controllers/Admin/PaymentMethodController.php:47
 * @route '/admin/payment-methods/{paymentMethod}'
 */
-updateForm.put = (args: { paymentMethod: string | number | { id: string | number } } | [paymentMethod: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+updateForm.put = (args: { paymentMethod: number | { id: number } } | [paymentMethod: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: update.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'PUT',
@@ -231,7 +231,7 @@ update.form = updateForm
 * @see app/Http/Controllers/Admin/PaymentMethodController.php:64
 * @route '/admin/payment-methods/{paymentMethod}/toggle'
 */
-export const toggle = (args: { paymentMethod: string | number | { id: string | number } } | [paymentMethod: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const toggle = (args: { paymentMethod: number | { id: number } } | [paymentMethod: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: toggle.url(args, options),
     method: 'post',
 })
@@ -246,7 +246,7 @@ toggle.definition = {
 * @see app/Http/Controllers/Admin/PaymentMethodController.php:64
 * @route '/admin/payment-methods/{paymentMethod}/toggle'
 */
-toggle.url = (args: { paymentMethod: string | number | { id: string | number } } | [paymentMethod: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+toggle.url = (args: { paymentMethod: number | { id: number } } | [paymentMethod: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { paymentMethod: args }
     }
@@ -279,7 +279,7 @@ toggle.url = (args: { paymentMethod: string | number | { id: string | number } }
 * @see app/Http/Controllers/Admin/PaymentMethodController.php:64
 * @route '/admin/payment-methods/{paymentMethod}/toggle'
 */
-toggle.post = (args: { paymentMethod: string | number | { id: string | number } } | [paymentMethod: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+toggle.post = (args: { paymentMethod: number | { id: number } } | [paymentMethod: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: toggle.url(args, options),
     method: 'post',
 })
@@ -289,7 +289,7 @@ toggle.post = (args: { paymentMethod: string | number | { id: string | number } 
 * @see app/Http/Controllers/Admin/PaymentMethodController.php:64
 * @route '/admin/payment-methods/{paymentMethod}/toggle'
 */
-const toggleForm = (args: { paymentMethod: string | number | { id: string | number } } | [paymentMethod: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const toggleForm = (args: { paymentMethod: number | { id: number } } | [paymentMethod: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: toggle.url(args, options),
     method: 'post',
 })
@@ -299,7 +299,7 @@ const toggleForm = (args: { paymentMethod: string | number | { id: string | numb
 * @see app/Http/Controllers/Admin/PaymentMethodController.php:64
 * @route '/admin/payment-methods/{paymentMethod}/toggle'
 */
-toggleForm.post = (args: { paymentMethod: string | number | { id: string | number } } | [paymentMethod: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+toggleForm.post = (args: { paymentMethod: number | { id: number } } | [paymentMethod: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: toggle.url(args, options),
     method: 'post',
 })

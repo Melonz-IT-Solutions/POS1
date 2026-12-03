@@ -303,7 +303,7 @@ store.form = storeForm
 * @see app/Http/Controllers/Admin/GiftCardController.php:107
 * @route '/admin/gift-cards/{gift_card}'
 */
-export const show = (args: { gift_card: string | number | { id: string | number } } | [gift_card: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+export const show = (args: { gift_card: number | { id: number } } | [gift_card: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -318,7 +318,7 @@ show.definition = {
 * @see app/Http/Controllers/Admin/GiftCardController.php:107
 * @route '/admin/gift-cards/{gift_card}'
 */
-show.url = (args: { gift_card: string | number | { id: string | number } } | [gift_card: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+show.url = (args: { gift_card: number | { id: number } } | [gift_card: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { gift_card: args }
     }
@@ -351,7 +351,7 @@ show.url = (args: { gift_card: string | number | { id: string | number } } | [gi
 * @see app/Http/Controllers/Admin/GiftCardController.php:107
 * @route '/admin/gift-cards/{gift_card}'
 */
-show.get = (args: { gift_card: string | number | { id: string | number } } | [gift_card: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
+show.get = (args: { gift_card: number | { id: number } } | [gift_card: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'get'> => ({
     url: show.url(args, options),
     method: 'get',
 })
@@ -361,7 +361,7 @@ show.get = (args: { gift_card: string | number | { id: string | number } } | [gi
 * @see app/Http/Controllers/Admin/GiftCardController.php:107
 * @route '/admin/gift-cards/{gift_card}'
 */
-show.head = (args: { gift_card: string | number | { id: string | number } } | [gift_card: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
+show.head = (args: { gift_card: number | { id: number } } | [gift_card: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'head'> => ({
     url: show.url(args, options),
     method: 'head',
 })
@@ -371,7 +371,7 @@ show.head = (args: { gift_card: string | number | { id: string | number } } | [g
 * @see app/Http/Controllers/Admin/GiftCardController.php:107
 * @route '/admin/gift-cards/{gift_card}'
 */
-const showForm = (args: { gift_card: string | number | { id: string | number } } | [gift_card: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+const showForm = (args: { gift_card: number | { id: number } } | [gift_card: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
 })
@@ -381,7 +381,7 @@ const showForm = (args: { gift_card: string | number | { id: string | number } }
 * @see app/Http/Controllers/Admin/GiftCardController.php:107
 * @route '/admin/gift-cards/{gift_card}'
 */
-showForm.get = (args: { gift_card: string | number | { id: string | number } } | [gift_card: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+showForm.get = (args: { gift_card: number | { id: number } } | [gift_card: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, options),
     method: 'get',
 })
@@ -391,7 +391,7 @@ showForm.get = (args: { gift_card: string | number | { id: string | number } } |
 * @see app/Http/Controllers/Admin/GiftCardController.php:107
 * @route '/admin/gift-cards/{gift_card}'
 */
-showForm.head = (args: { gift_card: string | number | { id: string | number } } | [gift_card: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
+showForm.head = (args: { gift_card: number | { id: number } } | [gift_card: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'get'> => ({
     action: show.url(args, {
         [options?.mergeQuery ? 'mergeQuery' : 'query']: {
             _method: 'HEAD',
@@ -408,7 +408,7 @@ show.form = showForm
 * @see app/Http/Controllers/Admin/GiftCardController.php:122
 * @route '/admin/gift-cards/{giftCard}/redeem'
 */
-export const redeem = (args: { giftCard: string | number | { id: string | number } } | [giftCard: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const redeem = (args: { giftCard: number | { id: number } } | [giftCard: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: redeem.url(args, options),
     method: 'post',
 })
@@ -423,7 +423,7 @@ redeem.definition = {
 * @see app/Http/Controllers/Admin/GiftCardController.php:122
 * @route '/admin/gift-cards/{giftCard}/redeem'
 */
-redeem.url = (args: { giftCard: string | number | { id: string | number } } | [giftCard: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+redeem.url = (args: { giftCard: number | { id: number } } | [giftCard: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { giftCard: args }
     }
@@ -456,7 +456,7 @@ redeem.url = (args: { giftCard: string | number | { id: string | number } } | [g
 * @see app/Http/Controllers/Admin/GiftCardController.php:122
 * @route '/admin/gift-cards/{giftCard}/redeem'
 */
-redeem.post = (args: { giftCard: string | number | { id: string | number } } | [giftCard: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+redeem.post = (args: { giftCard: number | { id: number } } | [giftCard: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: redeem.url(args, options),
     method: 'post',
 })
@@ -466,7 +466,7 @@ redeem.post = (args: { giftCard: string | number | { id: string | number } } | [
 * @see app/Http/Controllers/Admin/GiftCardController.php:122
 * @route '/admin/gift-cards/{giftCard}/redeem'
 */
-const redeemForm = (args: { giftCard: string | number | { id: string | number } } | [giftCard: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const redeemForm = (args: { giftCard: number | { id: number } } | [giftCard: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: redeem.url(args, options),
     method: 'post',
 })
@@ -476,7 +476,7 @@ const redeemForm = (args: { giftCard: string | number | { id: string | number } 
 * @see app/Http/Controllers/Admin/GiftCardController.php:122
 * @route '/admin/gift-cards/{giftCard}/redeem'
 */
-redeemForm.post = (args: { giftCard: string | number | { id: string | number } } | [giftCard: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+redeemForm.post = (args: { giftCard: number | { id: number } } | [giftCard: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: redeem.url(args, options),
     method: 'post',
 })
@@ -488,7 +488,7 @@ redeem.form = redeemForm
 * @see app/Http/Controllers/Admin/GiftCardController.php:160
 * @route '/admin/gift-cards/{giftCard}/cancel'
 */
-export const cancel = (args: { giftCard: string | number | { id: string | number } } | [giftCard: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+export const cancel = (args: { giftCard: number | { id: number } } | [giftCard: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cancel.url(args, options),
     method: 'post',
 })
@@ -503,7 +503,7 @@ cancel.definition = {
 * @see app/Http/Controllers/Admin/GiftCardController.php:160
 * @route '/admin/gift-cards/{giftCard}/cancel'
 */
-cancel.url = (args: { giftCard: string | number | { id: string | number } } | [giftCard: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions) => {
+cancel.url = (args: { giftCard: number | { id: number } } | [giftCard: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions) => {
     if (typeof args === 'string' || typeof args === 'number') {
         args = { giftCard: args }
     }
@@ -536,7 +536,7 @@ cancel.url = (args: { giftCard: string | number | { id: string | number } } | [g
 * @see app/Http/Controllers/Admin/GiftCardController.php:160
 * @route '/admin/gift-cards/{giftCard}/cancel'
 */
-cancel.post = (args: { giftCard: string | number | { id: string | number } } | [giftCard: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+cancel.post = (args: { giftCard: number | { id: number } } | [giftCard: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteDefinition<'post'> => ({
     url: cancel.url(args, options),
     method: 'post',
 })
@@ -546,7 +546,7 @@ cancel.post = (args: { giftCard: string | number | { id: string | number } } | [
 * @see app/Http/Controllers/Admin/GiftCardController.php:160
 * @route '/admin/gift-cards/{giftCard}/cancel'
 */
-const cancelForm = (args: { giftCard: string | number | { id: string | number } } | [giftCard: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+const cancelForm = (args: { giftCard: number | { id: number } } | [giftCard: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: cancel.url(args, options),
     method: 'post',
 })
@@ -556,7 +556,7 @@ const cancelForm = (args: { giftCard: string | number | { id: string | number } 
 * @see app/Http/Controllers/Admin/GiftCardController.php:160
 * @route '/admin/gift-cards/{giftCard}/cancel'
 */
-cancelForm.post = (args: { giftCard: string | number | { id: string | number } } | [giftCard: string | number | { id: string | number } ] | string | number | { id: string | number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+cancelForm.post = (args: { giftCard: number | { id: number } } | [giftCard: number | { id: number } ] | number | { id: number }, options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
     action: cancel.url(args, options),
     method: 'post',
 })

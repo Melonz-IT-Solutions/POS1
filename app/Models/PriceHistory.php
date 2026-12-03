@@ -2,13 +2,16 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class PriceHistory extends Model
 {
+    use BelongsToTenant;
+
     protected $fillable = [
-        'product_id', 'old_cost_price', 'new_cost_price',
+        'tenant_id', 'product_id', 'old_cost_price', 'new_cost_price',
         'old_selling_price', 'new_selling_price', 'changed_by', 'reason',
     ];
 

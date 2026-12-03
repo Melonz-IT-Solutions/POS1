@@ -12,7 +12,7 @@ use Inertia\Response;
 
 class SystemSettingsController extends Controller
 {
-    private array $groups = ['business', 'tax', 'currency', 'receipt', 'loyalty', 'system'];
+    private array $groups = ['business', 'tax', 'currency', 'receipt', 'loyalty', 'system', 'notifications'];
 
     public function index(): Response
     {

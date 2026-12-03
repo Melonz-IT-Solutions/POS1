@@ -3,14 +3,17 @@
 namespace App\Models;
 
 use App\Enums\StockMovementType;
+use App\Models\Concerns\BelongsToTenant;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\MorphTo;
 
 class StockMovement extends Model
 {
+    use BelongsToTenant;
+
     protected $fillable = [
-        'product_id', 'type', 'quantity', 'quantity_before', 'quantity_after',
+        'tenant_id', 'product_id', 'type', 'quantity', 'quantity_before', 'quantity_after',
         'unit_cost', 'reference_type', 'reference_id', 'reason', 'user_id',
     ];
 
