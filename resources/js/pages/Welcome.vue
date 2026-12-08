@@ -57,6 +57,7 @@ import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue';
 import type { Component } from 'vue';
 import { dashboard, demo, login, register } from '@/routes';
 import { store as trialBookingStore } from '@/routes/trial-booking';
+import WelcomeChatbot from '@/components/WelcomeChatbot.vue';
 
 type Peek = 'dashboard' | 'pos' | 'reports';
 
@@ -1392,6 +1393,9 @@ const plans: Plan[] = [
             </div>
         </div>
         </Transition>
+
+        <!-- ── Chatbot ──────────────────────────────────────────────────────────── -->
+        <WelcomeChatbot @open-trial="showTrialModal = true" @open-demo="showDemoModal = true" />
 
         <!-- ── Demo store-type picker modal ──────────────────────────────────── -->
     <Transition
