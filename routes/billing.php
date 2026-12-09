@@ -2,13 +2,18 @@
 
 use App\Http\Controllers\Billing\BillingController;
 use App\Http\Controllers\Billing\XenditWebhookController;
+use App\Http\Controllers\Webhooks\CalendlyWebhookController;
 use Illuminate\Foundation\Http\Middleware\VerifyCsrfToken;
 use Illuminate\Support\Facades\Route;
 
-// ── Webhook ── no auth, no CSRF ───────────────────────────────────────────────
+// ── Webhooks ── no auth, no CSRF ──────────────────────────────────────────────
 Route::post('/webhooks/xendit', XenditWebhookController::class)
     ->withoutMiddleware([VerifyCsrfToken::class])
     ->name('webhooks.xendit');
+
+Route::post('/webhooks/calendly', CalendlyWebhookController::class)
+    ->withoutMiddleware([VerifyCsrfToken::class])
+    ->name('webhooks.calendly');
 
 // ── Billing portal ────────────────────────────────────────────────────────────
 Route::middleware(['auth', 'verified', 'tenant-user'])->prefix('billing')->name('billing.')->group(function () {

@@ -46,4 +46,16 @@ return [
         'api_url'       => env('XENDIT_API_URL', 'https://api.xendit.co'),
     ],
 
+    'calendly' => [
+        'token'                => env('CALENDLY_TOKEN'),
+        'event_url'            => env('CALENDLY_EVENT_URL'),
+        'webhook_signing_key'  => env('CALENDLY_WEBHOOK_SIGNING_KEY'),
+        'user_uri'             => env('CALENDLY_USER_URI'),
+        'organization_uri'     => env('CALENDLY_ORGANIZATION_URI'),
+    ],
+
+    'booking' => [
+        'provider' => env('BOOKING_PROVIDER', 'email'),
+    ],
+
 ];

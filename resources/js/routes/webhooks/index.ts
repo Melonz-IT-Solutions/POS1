@@ -55,8 +55,65 @@ xenditForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => 
 
 xendit.form = xenditForm
 
+/**
+* @see \App\Http\Controllers\Webhooks\CalendlyWebhookController::__invoke
+* @see app/Http/Controllers/Webhooks/CalendlyWebhookController.php:17
+* @route '/webhooks/calendly'
+*/
+export const calendly = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: calendly.url(options),
+    method: 'post',
+})
+
+calendly.definition = {
+    methods: ["post"],
+    url: '/webhooks/calendly',
+} satisfies RouteDefinition<["post"]>
+
+/**
+* @see \App\Http\Controllers\Webhooks\CalendlyWebhookController::__invoke
+* @see app/Http/Controllers/Webhooks/CalendlyWebhookController.php:17
+* @route '/webhooks/calendly'
+*/
+calendly.url = (options?: RouteQueryOptions) => {
+    return calendly.definition.url + queryParams(options)
+}
+
+/**
+* @see \App\Http\Controllers\Webhooks\CalendlyWebhookController::__invoke
+* @see app/Http/Controllers/Webhooks/CalendlyWebhookController.php:17
+* @route '/webhooks/calendly'
+*/
+calendly.post = (options?: RouteQueryOptions): RouteDefinition<'post'> => ({
+    url: calendly.url(options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\Webhooks\CalendlyWebhookController::__invoke
+* @see app/Http/Controllers/Webhooks/CalendlyWebhookController.php:17
+* @route '/webhooks/calendly'
+*/
+const calendlyForm = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: calendly.url(options),
+    method: 'post',
+})
+
+/**
+* @see \App\Http\Controllers\Webhooks\CalendlyWebhookController::__invoke
+* @see app/Http/Controllers/Webhooks/CalendlyWebhookController.php:17
+* @route '/webhooks/calendly'
+*/
+calendlyForm.post = (options?: RouteQueryOptions): RouteFormDefinition<'post'> => ({
+    action: calendly.url(options),
+    method: 'post',
+})
+
+calendly.form = calendlyForm
+
 const webhooks = {
     xendit: Object.assign(xendit, xendit),
+    calendly: Object.assign(calendly, calendly),
 }
 
 export default webhooks

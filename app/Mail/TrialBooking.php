@@ -19,7 +19,7 @@ class TrialBooking extends Mailable
         public string $address,
         public string $contactNo,
         public ?string $preferredDate = null,
-        public ?string $message = null,
+        public ?string $note = null,
     ) {}
 
     public function envelope(): Envelope

@@ -125,6 +125,8 @@ class HandleInertiaRequests extends Middleware
                     'timeout' => (int) (Setting::get('cashier_pin_lock_timeout', 5) ?: 5),
                 ]
                 : ['enabled' => false, 'timeout' => 5],
+            'booking_provider'   => config('services.booking.provider', 'email'),
+            'calendly_event_url' => config('services.calendly.event_url'),
         ];
     }
 }

@@ -6,6 +6,7 @@ import {
     Activity,
     Bell,
     Building2,
+    CalendarCheck,
     CreditCard,
     LayoutGrid,
     Server,
@@ -47,6 +48,10 @@ const tenantsItems: NavItem[] = [
 const configItems: NavItem[] = [
     { title: 'Plans',         href: superAdmin.plans.index.url(),         icon: CreditCard },
     { title: 'Announcements', href: superAdmin.announcements.index.url(), icon: Bell },
+];
+
+const bookingItems: NavItem[] = [
+    { title: 'Bookings', href: superAdmin.bookings.index.url(), icon: CalendarCheck },
 ];
 
 const systemItems: NavItem[] = [
@@ -96,6 +101,8 @@ const systemItems: NavItem[] = [
                 <NavMain :items="tenantsItems" label="Tenants" />
                 <SidebarSeparator class="bg-gray-800" />
                 <NavMain :items="configItems" label="Configuration" />
+                <SidebarSeparator class="bg-gray-800" />
+                <NavMain :items="bookingItems" label="Bookings" />
                 <SidebarSeparator class="bg-gray-800" />
                 <NavMain :items="systemItems" label="System" />
             </SidebarContent>

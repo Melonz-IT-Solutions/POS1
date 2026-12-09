@@ -10,6 +10,11 @@ class TrialBookingController extends Controller
 {
     public function store(Request $request)
     {
+        // When booking provider is Calendly the email flow is disabled.
+        if (config('services.booking.provider') === 'calendly') {
+            abort(404, 'Email trial booking is disabled.');
+        }
+
         $data = $request->validate([
             'name'           => ['required', 'string', 'max:100'],
             'store_type'     => ['required', 'string', 'max:60'],
@@ -31,7 +36,7 @@ class TrialBookingController extends Controller
             address:       $data['address'],
             contactNo:     $data['contact_no'],
             preferredDate: $data['preferred_date'] ?? null,
-            message:       $data['message'] ?? null,
+            note:          $data['message'] ?? null,
         ));
 
         return back()->with('trial_booked', true);

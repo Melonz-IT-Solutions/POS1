@@ -44,9 +44,9 @@
             <div class="value">{{ \Carbon\Carbon::parse($preferredDate)->format('F j, Y') }}</div>
             @endif
 
-            @if($message)
+            @if($note)
             <div class="label">Message</div>
-            <div class="value" style="white-space: pre-wrap;">{{ $message }}</div>
+            <div class="value" style="white-space: pre-wrap;">{{ $note }}</div>
             @endif
         </div>
         <div class="footer">

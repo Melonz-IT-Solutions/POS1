@@ -5,6 +5,7 @@ import impersonate from './impersonate'
 import plans from './plans'
 import announcements from './announcements'
 import webhookLogs from './webhook-logs'
+import bookings from './bookings'
 /**
 * @see \App\Http\Controllers\SuperAdmin\DashboardController::__invoke
 * @see app/Http/Controllers/SuperAdmin/DashboardController.php:19
@@ -94,6 +95,7 @@ const superAdmin = {
     plans: Object.assign(plans, plans),
     announcements: Object.assign(announcements, announcements),
     webhookLogs: Object.assign(webhookLogs, webhookLogs),
+    bookings: Object.assign(bookings, bookings),
 }
 
 export default superAdmin

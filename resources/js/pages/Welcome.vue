@@ -59,6 +59,14 @@ import { dashboard, demo, login, register } from '@/routes';
 import { store as trialBookingStore } from '@/routes/trial-booking';
 import WelcomeChatbot from '@/components/WelcomeChatbot.vue';
 
+declare global {
+    interface Window {
+        Calendly?: {
+            initPopupWidget: (opts: { url: string; prefill?: { name?: string; email?: string } }) => void;
+        };
+    }
+}
+
 type Peek = 'dashboard' | 'pos' | 'reports';
 
 const active = ref<Peek>('dashboard');
@@ -69,6 +77,47 @@ const showDemoModal = ref(false);
 /* ── Trial booking modal ── */
 const showTrialModal = ref(false);
 const page = usePage();
+
+/* ── Calendly date picker ── */
+const showCalendlyDatePicker = ref(false);
+const calendlyDate           = ref('');
+const calendlyBooked         = ref(false);
+
+// Minimum date = tomorrow
+const minDate = computed(() => {
+    const d = new Date();
+    d.setDate(d.getDate() + 1);
+    return d.toISOString().split('T')[0];
+});
+
+function openTrialBooking() {
+    if ((page.props as any).booking_provider === 'calendly') {
+        showCalendlyDatePicker.value = true;
+    } else {
+        showTrialModal.value = true;
+    }
+}
+
+function launchCalendly() {
+    const baseUrl = (page.props as any).calendly_event_url as string | undefined;
+    if (! baseUrl || ! window.Calendly) return;
+
+    // Append the selected date as a query param so Calendly opens to that day.
+    const url = calendlyDate.value
+        ? `${baseUrl}?date=${calendlyDate.value}`
+        : baseUrl;
+
+    window.Calendly.initPopupWidget({ url });
+    showCalendlyDatePicker.value = false;
+}
+
+function onCalendlyEvent(e: MessageEvent) {
+    if (e.data?.event === 'calendly.event_scheduled') {
+        calendlyBooked.value = true;
+        showCalendlyPrefill.value = false;
+    }
+}
+
 
 const goToHome = () => {
     window.location.href = page.props.app_url;
@@ -141,9 +190,32 @@ onMounted(() => {
     if (frame.value) {
         observer.observe(frame.value);
     }
+
+    // Load Calendly widget assets dynamically when the provider is active.
+    if ((page.props as any).booking_provider === 'calendly') {
+        if (!document.getElementById('calendly-css')) {
+            const link = document.createElement('link');
+            link.id   = 'calendly-css';
+            link.rel  = 'stylesheet';
+            link.href = 'https://assets.calendly.com/assets/external/widget.css';
+            document.head.appendChild(link);
+        }
+        if (!document.getElementById('calendly-js')) {
+            const script    = document.createElement('script');
+            script.id       = 'calendly-js';
+            script.src      = 'https://assets.calendly.com/assets/external/widget.js';
+            script.async    = true;
+            document.head.appendChild(script);
+        }
+    }
+
+    window.addEventListener('message', onCalendlyEvent);
 });
 
-onBeforeUnmount(() => observer?.disconnect());
+onBeforeUnmount(() => {
+    observer?.disconnect();
+    window.removeEventListener('message', onCalendlyEvent);
+});
 
 /* ── Hero: store-type marquee ── */
 const storeTypes: { name: string; type: string; icon: Component }[] = [
@@ -1099,7 +1171,7 @@ const plans: Plan[] = [
                             <button
                                 type="button"
                                 class="bg-primary text-primary-foreground hover:bg-primary/90 inline-flex items-center gap-2 rounded-xl px-6 py-3 font-semibold"
-                                @click="showTrialModal = true"
+                                @click="openTrialBooking"
                             >
                                 Book your free trial
                                 <ArrowRight class="h-4 w-4" />
@@ -1395,7 +1467,7 @@ const plans: Plan[] = [
         </Transition>
 
         <!-- ── Chatbot ──────────────────────────────────────────────────────────── -->
-        <WelcomeChatbot @open-trial="showTrialModal = true" @open-demo="showDemoModal = true" />
+        <WelcomeChatbot @open-trial="openTrialBooking" @open-demo="showDemoModal = true" />
 
         <!-- ── Demo store-type picker modal ──────────────────────────────────── -->
     <Transition
@@ -1447,6 +1519,97 @@ const plans: Plan[] = [
                 </div>
             </div>
         </div>
+        </Transition>
+
+        <!-- ── Calendly date picker modal ────────────────────────────────────── -->
+        <Transition
+            enter-active-class="transition duration-200"
+            enter-from-class="opacity-0"
+            enter-to-class="opacity-100"
+            leave-active-class="transition duration-150"
+            leave-from-class="opacity-100"
+            leave-to-class="opacity-0"
+        >
+            <div
+                v-if="showCalendlyDatePicker"
+                class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm"
+                @click.self="showCalendlyDatePicker = false"
+            >
+                <div class="bg-background w-full max-w-sm overflow-hidden rounded-2xl border shadow-2xl">
+                    <div class="flex items-center justify-between border-b px-6 py-5">
+                        <div>
+                            <h2 class="text-lg font-bold">Book your free trial</h2>
+                            <p class="text-muted-foreground mt-0.5 text-sm">Pick a preferred date and we'll open the scheduler.</p>
+                        </div>
+                        <button
+                            type="button"
+                            class="text-muted-foreground hover:text-foreground rounded-lg p-1 transition"
+                            @click="showCalendlyDatePicker = false"
+                        >
+                            <X class="h-5 w-5" />
+                        </button>
+                    </div>
+                    <div class="space-y-5 p-6">
+                        <div>
+                            <label class="mb-1.5 block text-sm font-medium">Preferred Date</label>
+                            <input
+                                v-model="calendlyDate"
+                                type="date"
+                                :min="minDate"
+                                class="border-input bg-background text-foreground focus:ring-primary w-full rounded-lg border px-3 py-2.5 text-sm outline-none focus:ring-2"
+                            />
+                            <p class="text-muted-foreground mt-1.5 text-xs">Optional — you can also choose directly in the scheduler.</p>
+                        </div>
+                        <div class="flex gap-3">
+                            <button
+                                type="button"
+                                class="hover:bg-muted flex-1 rounded-xl border px-4 py-2.5 text-sm font-semibold"
+                                @click="showCalendlyDatePicker = false"
+                            >
+                                Cancel
+                            </button>
+                            <button
+                                type="button"
+                                class="bg-primary text-primary-foreground hover:bg-primary/90 flex flex-1 items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-sm font-semibold"
+                                @click="launchCalendly"
+                            >
+                                <CalendarCheck class="h-4 w-4" />
+                                Choose a time slot
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </Transition>
+
+        <!-- ── Calendly booking confirmed banner ─────────────────────────────── -->
+        <Transition
+            enter-active-class="transition duration-300"
+            enter-from-class="opacity-0 translate-y-4"
+            enter-to-class="opacity-100 translate-y-0"
+            leave-active-class="transition duration-200"
+            leave-from-class="opacity-100"
+            leave-to-class="opacity-0"
+        >
+            <div
+                v-if="calendlyBooked"
+                class="fixed bottom-6 left-1/2 z-50 -translate-x-1/2 flex items-center gap-3 rounded-2xl border bg-card px-6 py-4 shadow-2xl"
+            >
+                <span class="bg-primary/10 text-primary flex h-10 w-10 shrink-0 items-center justify-center rounded-full">
+                    <Check class="h-5 w-5" />
+                </span>
+                <div>
+                    <p class="font-semibold">Your trial is booked!</p>
+                    <p class="text-muted-foreground text-sm">Check your email for a confirmation from Calendly.</p>
+                </div>
+                <button
+                    type="button"
+                    class="text-muted-foreground hover:text-foreground ml-4 rounded-lg p-1"
+                    @click="calendlyBooked = false"
+                >
+                    <X class="h-4 w-4" />
+                </button>
+            </div>
         </Transition>
     </div>
 </template>

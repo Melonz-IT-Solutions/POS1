@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\SuperAdmin\AnnouncementController;
+use App\Http\Controllers\SuperAdmin\BookingController;
 use App\Http\Controllers\SuperAdmin\DashboardController;
 use App\Http\Controllers\SuperAdmin\ImpersonateController;
 use App\Http\Controllers\SuperAdmin\PlanController;
@@ -44,6 +45,11 @@ Route::middleware(['auth', 'verified', 'super-admin'])
         // ── Webhook Logs ────────────────────────────────────────────────────────
         Route::get('/webhook-logs',              [WebhookLogController::class, 'index'])->name('webhook-logs.index');
         Route::get('/webhook-logs/{webhookLog}', [WebhookLogController::class, 'show'])->name('webhook-logs.show');
+
+        // ── Calendly Bookings ────────────────────────────────────────────────
+        Route::get('/bookings',              [BookingController::class, 'index'])->name('bookings.index');
+        Route::get('/bookings/{booking}',    [BookingController::class, 'show'])->name('bookings.show');
+        Route::post('/bookings/sync',        [BookingController::class, 'sync'])->name('bookings.sync');
     });
 
 // Stop impersonation — accessible during impersonation (not behind super-admin middleware)
